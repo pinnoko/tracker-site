@@ -2501,7 +2501,13 @@ body.art-on .w,body.art-on .y-bar,body.art-on .x-top-btn{display:none!important}
 .art-lb figure{margin:0;max-width:min(92vw,900px);text-align:center;color:#fff}
 .art-lb img{max-width:100%;max-height:78vh;border:10px solid #fffdf8;border-radius:3px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .art-lb figcaption{margin-top:10px;font-size:14px}
-@media (prefers-reduced-motion:reduce){.art-fr{transition:none}}
+.art-hero{margin:0 0 18px;padding:26px 20px 22px;text-align:center;border-radius:18px;border:1px solid var(--ln);background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 14%,var(--sf)),color-mix(in srgb,#e86fb0 14%,var(--sf)));box-shadow:var(--sh);overflow:hidden}
+.art-hero[hidden]{display:none}
+.art-h1{font-size:clamp(30px,7vw,68px);line-height:1.02;font-weight:900;letter-spacing:-.03em;background:linear-gradient(90deg,var(--ac),#e86fb0,var(--wip));-webkit-background-clip:text;background-clip:text;color:transparent;animation:artPop .8s cubic-bezier(.34,1.56,.64,1) both}
+.art-h2{margin-top:8px;font-size:clamp(16px,3.2vw,30px);font-weight:800;letter-spacing:.01em;animation:artPop .8s .18s cubic-bezier(.34,1.56,.64,1) both}
+.art-h3{margin-top:10px;color:var(--mu);font-size:14px;animation:artPop .8s .35s ease both}
+@keyframes artPop{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.art-fr{transition:none}.art-h1,.art-h2,.art-h3{animation:none}}
 </style>
 <script>
 /* ===== Стіна робіт: артборд після перегляду (+ прев’ю через пошук «бананчик») ===== */
@@ -2510,7 +2516,7 @@ body.art-on .w,body.art-on .y-bar,body.art-on .x-top-btn{display:none!important}
 const COLORS=['#151a2d','#e0485a','#e08e2b','#f2c94c','#1f9d6b','#29a6dc','#4f5bd5','#8a63dc','#e86fb0','#8b5a3c'];
 const OKIMG=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
 const DISM_KEY='study-tracker-art-dismissed',CW=800,CH=600;
-let mode=null,root=null,cv=null,ctx=null,works=[],sig='',poll=null,wasAfter=null,dismissed=0,lb=null;
+let mode=null,root=null,cv=null,ctx=null,works=[],sig='',poll=null,wasAfter=null,dismissed=0,lb=null,onlyMine=false,shown=[];
 let color=COLORS[0],size=6,erase=false,drawn=false,undo=[],busy=false;
 const after=()=>{const t=+reviewAt();return !isNaN(t)&&Date.now()>=t};
 const dismissedFor=()=>{const t=+reviewAt();if(dismissed===t)return true;try{return sessionStorage.getItem(DISM_KEY)===String(t)}catch(e){return false}};
@@ -2536,6 +2542,7 @@ function build(){
  root=document.createElement('div');root.className='art-root';root.hidden=true;
  root.innerHTML=`<div class="art-in">
  <div class="art-top"><div><h2>🖼 Стіна робіт</h2><p class="sub" id="art-sub"></p></div><button class="btn p" id="art-back" type="button"></button></div>
+ <div class="art-hero" id="art-hero" hidden><div class="art-h1">ПОРА ВІДПОЧИТИ</div><div class="art-h2">НАВІЩО ВАМ ЦЕЙ ТРЕКЕР?</div><div class="art-h3">Перегляд позаду. Малюйте, вивішуйте роботи й дивіться, що зробили інші. Завдання нікуди не втечуть 😼</div></div>
  <div class="art-rib" id="art-rib" hidden></div>
  <div class="art-main">
   <section class="tile art-studio">
@@ -2551,9 +2558,9 @@ function build(){
    </div>
    <input class="art-title" id="art-title" maxlength="40" placeholder="Назва роботи (необов’язково)">
    <div class="art-tools"><button class="btn p" id="art-pub" type="button">🖼 Вивісити на стіну</button><button class="btn" id="art-dl" type="button">💾 Зберегти PNG</button></div>
-   <p class="mu art-hint">Одна людина — одна робота: нова замінює стару. Малювати можна пальцем, мишкою чи стилусом.</p>
+   <p class="mu art-hint">Можна вивішувати скільки завгодно робіт (до 20 від однієї людини). Малювати можна пальцем, мишкою чи стилусом.</p>
   </section>
-  <section><div class="art-wh"><b>На стіні</b><span class="mu" id="art-cnt"></span></div><div class="art-wall" id="art-wall"></div></section>
+  <section><div class="art-wh"><b>На стіні</b><span class="mu" id="art-cnt"></span><button class="btn" id="art-mine" type="button" hidden style="margin-left:auto">Тільки мої</button></div><div class="art-wall" id="art-wall"></div></section>
  </div></div>`;
  document.body.appendChild(root);
 
@@ -2579,9 +2586,11 @@ function build(){
  $('art-pub').onclick=publish;
  $('art-dl').onclick=()=>{cv.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='robota.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
  $('art-back').onclick=()=>closeArt(true);
+ $('art-mine').onclick=()=>{onlyMine=!onlyMine;renderWall()};
  $('art-wall').onclick=e=>{
-  if(e.target.closest('[data-del]')){e.stopPropagation();removeMine();return}
-  const f=e.target.closest('.art-fr');if(f)openLb(works[+f.dataset.i]);
+  const d=e.target.closest('[data-del]');
+  if(d){e.stopPropagation();const f0=d.closest('.art-fr');if(f0)removeWork(f0.dataset.key);return}
+  const f=e.target.closest('.art-fr');if(f)openLb(shown[+f.dataset.i]);
  };
 }
 
@@ -2589,23 +2598,27 @@ async function publish(){
  if(busy)return;
  if(!sb||!me){toast('Увійди в акаунт, щоб вивісити роботу');try{showAu(true)}catch(e){}return}
  if(!drawn){toast('Спершу щось намалюй 🎨');return}
+ if(works.filter(w=>w.uid===me).length>=20){toast('На стіні вже 20 твоїх робіт. Зніми якусь, щоб додати нову');return}
  const img=exportImg();if(!img){toast('Робота завелика, спробуй простіше');return}
  busy=true;const btn=$('art-pub');btn.disabled=true;
  try{
   const pm=getMyProfMeta();
   const val=JSON.stringify({img,title:$('art-title').value.trim().slice(0,40),nick:stripTeamTag(getMyNick())||'Без імені',icon:pm.icon,bg:pm.bg,ts:Date.now()});
-  const{error}=await sb.from('settings').upsert({key:'art:'+me,value:val},{onConflict:'key'});
+  const key='art:'+me+':'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const{error}=await sb.from('settings').upsert({key,value:val},{onConflict:'key'});
   if(error)throw error;
-  toast('Роботу вивішено 🖼');say('Роботу вивішено! Тепер усі побачать твій шедевр 🎨',true);
+  toast('Роботу вивішено 🖼 Можна малювати наступну');say('Роботу вивішено! Тепер усі побачать твій шедевр 🎨',true);
+  pushUndo();fillWhite();drawn=false;$('art-title').value='';
   await loadWall(true);
  }catch(e){toast('Не вдалося вивісити: '+((e&&e.message)||'помилка'))}
  finally{busy=false;btn.disabled=false}
 }
 
-async function removeMine(){
- if(!sb||!me)return;
- if(!confirm('Зняти твою роботу зі стіни?'))return;
- const{error}=await sb.from('settings').delete().eq('key','art:'+me);
+async function removeWork(key){
+ if(!sb||!me||!key)return;
+ if(key!=='art:'+me&&!key.startsWith('art:'+me+':'))return;
+ if(!confirm('Зняти цю роботу зі стіни?'))return;
+ const{error}=await sb.from('settings').delete().eq('key',key);
  if(error){toast('Не вдалося зняти: '+(error.message||''));return}
  toast('Роботу знято');loadWall(true);
 }
@@ -2619,19 +2632,21 @@ async function loadWall(force){
  (data||[]).forEach(r=>{
   let v=r.value;if(typeof v==='string'){try{v=JSON.parse(v)}catch(e){return}}
   if(!v||typeof v!=='object'||typeof v.img!=='string'||!OKIMG.test(v.img))return;
-  list.push({uid:String(r.key).slice(4),img:v.img,title:String(v.title||'').slice(0,40),nick:String(v.nick||'Хтось').slice(0,40),icon:v.icon,bg:AVATAR_BGS.includes(v.bg)?v.bg:AVATAR_BGS[0],ts:Number(v.ts)||0});
+  list.push({key:String(r.key),uid:String(r.key).split(':')[1]||'',img:v.img,title:String(v.title||'').slice(0,40),nick:String(v.nick||'Хтось').slice(0,40),icon:v.icon,bg:AVATAR_BGS.includes(v.bg)?v.bg:AVATAR_BGS[0],ts:Number(v.ts)||0});
  });
  list.sort((a,b)=>b.ts-a.ts);
- const s=list.map(w=>w.uid+':'+w.ts).join('|');
+ const s=list.map(w=>w.key+'@'+w.ts).join('|');
  if(!force&&s===sig)return;
  sig=s;works=list;renderWall();
 }
 
 function renderWall(){
  const box=$('art-wall');
- $('art-cnt').textContent=works.length?works.length+' '+pl(works.length,['робота','роботи','робіт']):'';
- if(!works.length){box.innerHTML='<div class="art-empty">Стіна поки порожня. Намалюй щось і стань першою 🎨</div>';return}
- box.innerHTML=works.map((w,i)=>`<figure class="art-fr" data-i="${i}" style="--r:${(hash(w.uid)%31-15)/10}deg"><div class="art-mat"><img src="${w.img}" alt="${E(w.title||'Робота')}" loading="lazy"></div><figcaption class="art-cap">${renderBadge(w.icon,w.bg)}<span class="art-by"><b>${E(w.nick)}</b>${w.title?' · '+E(w.title):''}<br><small>${ago(w.ts)}</small></span>${w.uid===me?'<button class="art-x" data-del type="button" title="Зняти зі стіни">✕</button>':''}</figcaption></figure>`).join('');
+ shown=onlyMine?works.filter(w=>w.uid===me):works;
+ $('art-cnt').textContent=shown.length?shown.length+' '+pl(shown.length,['робота','роботи','робіт']):'';
+ const mb=$('art-mine');if(mb){mb.classList.toggle('on',onlyMine);mb.hidden=!me}
+ if(!shown.length){box.innerHTML='<div class="art-empty">'+(onlyMine?'У тебе ще немає вивішених робіт.':'Стіна поки порожня. Намалюй щось і стань першою 🎨')+'</div>';return}
+ box.innerHTML=shown.map((w,i)=>`<figure class="art-fr" data-i="${i}" data-key="${E(w.key)}" style="--r:${(hash(w.key)%31-15)/10}deg"><div class="art-mat"><img src="${w.img}" alt="${E(w.title||'Робота')}" loading="lazy"></div><figcaption class="art-cap">${renderBadge(w.icon,w.bg)}<span class="art-by"><b>${E(w.nick)}</b>${w.title?' · '+E(w.title):''}<br><small>${ago(w.ts)}</small></span>${w.uid===me?'<button class="art-x" data-del type="button" title="Зняти зі стіни">✕</button>':''}</figcaption></figure>`).join('');
 }
 
 function openLb(w){
@@ -2646,14 +2661,17 @@ function openArt(m){
  if(!root)build();
  mode=m;
  if(m==='auto'){dismissed=0;try{sessionStorage.removeItem(DISM_KEY)}catch(e){}}
- const preview=m==='preview';
- $('art-back').textContent=preview?'✕ Закрити перегляд':'← Перейти до завдань';
- $('art-sub').textContent=preview?'Так сайт виглядатиме, коли настане час перегляду.':'Перегляд позаду. Намалюй щось і вивісь на стіну, щоб усі побачили.';
+ const preview=m==='preview',big=m==='auto'||preview;
+ $('art-back').textContent=preview?'✕ Закрити перегляд':big?'← Перейти до завдань':'← До завдань';
+ $('art-sub').textContent=big?'Усі завдання сховано. Тепер тут стіна робіт.':'Малюй і вивішуй роботи: усі учасники побачать їх на стіні.';
+ const hero=$('art-hero');hero.hidden=!big;
+ if(big){hero.style.display='none';void hero.offsetWidth;hero.style.display=''}
  const rib=$('art-rib');rib.hidden=!preview;
  if(preview){const a=reviewAt();rib.innerHTML='👀 Це лише попередній перегляд. Для всіх стіна відкриється сама: '+E(a.toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+', '+E(a.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}))+' · лишилось <b data-cd>'+E(cdLabel())+'</b>'}
  root.hidden=false;document.body.classList.add('art-on');root.scrollTop=0;
  loadWall(true);clearInterval(poll);poll=setInterval(()=>{if(!document.hidden)loadWall()},30000);
  const ob=$('art-open');if(ob)ob.hidden=true;
+ if(m==='auto')say('ПОРА ВІДПОЧИТИ! Навіщо вам цей трекер? 😼',true);
 }
 
 function closeArt(user){
@@ -2673,12 +2691,12 @@ function sync(){
  const want=a&&!dismissedFor();
  if(want&&mode!=='auto')openArt('auto');
  else if(!want&&mode==='auto')closeArt(false);
- if(ob)ob.hidden=!(a&&mode===null);
+ if(ob)ob.hidden=mode!==null;
 }
 
 /* кнопка повернення на стіну (з’являється після перегляду) */
 const ob=document.createElement('button');ob.className='btn';ob.id='art-open';ob.type='button';ob.hidden=true;ob.textContent='🖼 Стіна робіт';
-ob.onclick=()=>openArt('auto');
+ob.onclick=()=>openArt('free');
 const tb=$('tyler-btn'),ta=document.querySelector('.top-acts');
 if(tb)tb.before(ob);else if(ta)ta.prepend(ob);
 
