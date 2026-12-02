@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-u
 .top-acts{position:relative;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 h1{font-size:28px;letter-spacing:-.025em;margin:0}
 .sub{color:var(--mu);margin:2px 0 0}
-.btn{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;padding:8px 14px;font:inherit;font-weight:500;cursor:pointer;transition:border-color .18s ease,background-color .18s ease,transform .12s ease}
+.btn{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;padding:8px 14px;font:inherit;font-weight:500;cursor:pointer;transition:border-color .18s ease,background-color .18s ease,transform .12s ease;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{border-color:var(--ac)}
 .btn:active{transform:scale(.98)}
 .btn.p{background:var(--ac);border-color:var(--ac);color:var(--bg)}
@@ -80,7 +80,7 @@ h1{font-size:28px;letter-spacing:-.025em;margin:0}
 .grp-row .sub-act{font-size:11px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .grp-row .pct{font-size:13px;font-weight:700;color:var(--tx);min-width:36px;text-align:right;flex:none}
 
-/* Модальне вікно профілю (свій редактор і перегляд інших) */
+/* Модальне вікно профілю */
 .prof-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .prof-name{margin:0;font-size:20px;letter-spacing:-.02em}
 .prof-meta{font-size:12.5px;color:var(--mu);margin-top:2px}
@@ -103,7 +103,7 @@ h1{font-size:28px;letter-spacing:-.025em;margin:0}
 .guest-lnk{border:0;background:none;color:var(--ac);font:inherit;font-size:12.5px;font-weight:600;padding:0;text-decoration:underline;cursor:pointer}
 .tile b{font-size:28px;letter-spacing:-.025em;line-height:1.15}
 .stat-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.cd-big{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.cd-big{display:flex;align-items:baseline;gap:8px;margin-top:2px;flex-wrap:wrap}
 .cd-ev{margin-top:auto;padding-top:10px;border-top:1px solid var(--ln);font-size:12.5px;color:var(--mu);display:flex;justify-content:space-between;gap:8px;align-items:center}
 .cd-ev strong{color:var(--tx);font-weight:600}
 .tired-list{margin-top:10px;padding-top:8px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:5px}
@@ -235,6 +235,36 @@ li{flex-wrap:wrap}
 .y-lb-who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .y-lb-sc{font-weight:700;color:var(--ac);white-space:nowrap}
 
+/* Артборд і галерея режиму перегляду */
+.rv-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--ac) 10%,var(--sf));border:1px solid color-mix(in srgb,var(--ac) 35%,var(--ln));margin-bottom:18px}
+.rv-banner-title{font-weight:700;font-size:14.5px}
+.rv-banner-sub{font-size:12.5px;color:var(--mu)}
+.rv-board{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:20px;box-shadow:var(--sh);margin-bottom:22px}
+.rv-board-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rv-board-hd h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.rv-studio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.9fr);gap:18px;align-items:start}
+@media (max-width:860px){.rv-studio{grid-template-columns:1fr}}
+.rv-canvas-box{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.rv-canvas{display:block;width:100%;aspect-ratio:4/3;background:#ffffff;border-radius:10px;border:1px solid var(--ln);cursor:crosshair;touch-action:none}
+.rv-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.rv-swatches{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rv-sw{width:24px;height:24px;border-radius:99px;border:2px solid transparent;cursor:pointer;padding:0}
+.rv-sw.on{border-color:var(--tx);transform:scale(1.1)}
+.rv-side{display:flex;flex-direction:column;gap:10px;background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.rv-side label{display:block;font-size:12px;font-weight:600;color:var(--mu)}
+.rv-side input[type="text"]{width:100%;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;padding:9px 12px;font:inherit;margin-top:4px}
+.rv-gal-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.rv-gal-hd h3{margin:0;font-size:17px;letter-spacing:-.015em}
+.rv-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.rv-item{background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.rv-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff;border-bottom:1px solid var(--ln)}
+.rv-item-body{padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.rv-item-cap{font-weight:600;font-size:13.5px;word-break:break-word}
+.rv-item-meta{font-size:11.5px;color:var(--mu);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rv-del{border:0;background:none;color:var(--mu);cursor:pointer;font-size:12px;padding:2px 6px;border-radius:6px}
+.rv-del:hover{color:var(--no);background:var(--bg)}
+.rv-exit-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:14px;background:var(--sf);border:1px solid var(--ln)}
+
 .x-cv{position:fixed;inset:0;pointer-events:none;z-index:250}
 .x-top-btn{position:fixed;left:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:165;border:1px solid var(--ln);background:var(--sf);color:var(--tx);box-shadow:var(--sh);border-radius:99px;padding:7px 13px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,border-color .18s ease}
 .x-top-btn.show{opacity:.9;transform:translateY(0);pointer-events:auto}
@@ -352,6 +382,7 @@ li{flex-wrap:wrap}
  <input type="search" id="q" placeholder="Пошук за завданням або предметом">
  <div class="seg" id="seg"><button data-fl="all" class="on">Усі</button><button data-fl="0">Не виконані</button><button data-fl="1">В процесі</button><button data-fl="2">Виконані</button></div>
 </div>
+<div id="rv-stage" hidden></div>
 <div class="grid" id="grid"></div>
 </div>
 <button type="button" class="x-top-btn" id="x-top-btn" title="На початок сторінки">↑ Вгору</button>
@@ -490,7 +521,7 @@ li{flex-wrap:wrap}
 </div>
 
 <script>
-const $=id=>document.getElementById(id),KEY='study-tracker-v1',NICK_KEY='study-tracker-nick',PROF_META_KEY='study-tracker-prof-meta-v1',CAT_KEY='study-tracker-aska-hide',TEAM_KEY='study-tracker-aska-team',SND_KEY='study-tracker-snd',WNT_KEY='study-tracker-winter-v2',TYLER_PHOTO_KEY='study-tracker-tyler-photo',NTF_SEEN_KEY='study-tracker-ntf-seen-v2',uid=()=>Math.random().toString(36).slice(2,9);
+const $=id=>document.getElementById(id),KEY='study-tracker-v1',NICK_KEY='study-tracker-nick',PROF_META_KEY='study-tracker-prof-meta-v1',CAT_KEY='study-tracker-aska-hide',TEAM_KEY='study-tracker-aska-team',SND_KEY='study-tracker-snd',WNT_KEY='study-tracker-winter-v2',TYLER_PHOTO_KEY='study-tracker-tyler-photo',NTF_SEEN_KEY='study-tracker-ntf-seen-v2',REVIEW_ART_KEY='study-tracker-review-art-v1',uid=()=>Math.random().toString(36).slice(2,9);
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mk=(name,color,a)=>({id:uid(),name,color,tasks:a.map(x=>({id:uid(),t:x[0],h:x[1],s:x[2]}))});
 const PROJ_STICKERS_TASK='Підготувати стікери до друку і надіслати старості';
@@ -500,6 +531,7 @@ const GLOBAL_SUBJECTS=[
 ];
 const SHARED_MANDATORY_TASKS=[{subj:'проєктування',title:PROJ_STICKERS_TASK},...GLOBAL_SUBJECTS.flatMap(g=>g.tasks.map(t=>({subj:g.name.trim().toLowerCase(),title:t[0]})))];
 const SITE_UPDATES=[
+ {id:'review-artboard-4th',text:'Додано відлік у днях і годинах до 4 числа та артборд із галереєю для режиму перегляду (тест через «бананчик» у пошуку).',tag:'Перегляд · Нове'},
  {id:'activity-independent-2026-11-27',text:'Активність учасників («... тому» та історія за 7 днів) тепер бере реальний час останнього візиту з бази і не збивається після оновлень HTML.',tag:'Активність · Оновлено'},
  {id:'half-task-pct-2026-11-27',text:'Завдання в процесі («Наполовину») дають половину відсотків і годин — рейтинг і загальний прогрес перераховуються відповідно.',tag:'Прогрес · Оновлено'},
  {id:'profiles-v1-2026-11-26',text:'Додано акаунти з профілем (ніком, описом, фоном та іконкою), останньою активністю, метриками закритих завдань за сьогодні/вчора/тиждень та переглядом профілів учасників.',tag:'Профілі · Нове'},
@@ -787,7 +819,7 @@ function applyWinter(on){
 }
 addEventListener('resize',()=>{if(winterOn&&snowCv){snowCv.width=innerWidth;snowCv.height=innerHeight;initFlakes()}},{passive:true});
 
-let S,q='',fl='all',pend=null,askaTeam='both';
+let S,q='',fl='all',pend=null,askaTeam='both',bananaPreview=false,manualShowTasksInReview=false;
 try{const t=localStorage.getItem(TEAM_KEY);if(t==='smol'||t==='rom'||t==='both')askaTeam=t}catch(e){}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(S))S=seed();
@@ -808,6 +840,38 @@ const st=a=>{
 const fh=n=>Math.round(n*10)/10+' год';
 const fpts=n=>{const r=Math.round(n*10)/10;return Number.isInteger(r)?String(r):r.toFixed(1).replace('.',',')};
 const pc=o=>o.n?Math.min(100,Math.round(o.pts/o.n*100)):0;
+
+/* ---------- Час перегляду: 4 число, ранкова година 10:00 без виведення "10.00" в тексті ---------- */
+const REVIEW_HOUR=10;
+function getReviewTargetDate(){
+ const raw=(typeof cfgS!=='undefined'&&cfgS&&cfgS.review_date)?String(cfgS.review_date).trim():'2026-12-04';
+ const m=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ if(m)return new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),REVIEW_HOUR,0,0,0);
+ const d=new Date(raw);
+ if(Number.isFinite(d.getTime()))return new Date(d.getFullYear(),d.getMonth(),d.getDate(),REVIEW_HOUR,0,0,0);
+ return new Date(2026,11,4,REVIEW_HOUR,0,0,0);
+}
+function getCountdownParts(now=new Date()){
+ const target=getReviewTargetDate();
+ const diffMs=target.getTime()-now.getTime();
+ const totalHours=Math.floor(diffMs/36e5);
+ const days=Math.floor(totalHours/24);
+ const hours=Math.max(0,totalHours-days*24);
+ return{target,diffMs,days,hours,isPast:diffMs<=0};
+}
+function formatCountdownText(now=new Date()){
+ const c=getCountdownParts(now);
+ if(c.isPast)return'Час вивішування настав';
+ if(c.days<=0){
+  const h=Math.max(1,c.hours);
+  return`${h} ${pl(h,['година','години','годин'])}`;
+ }
+ return`${c.days} ${pl(c.days,['день','дні','днів'])} ${c.hours} ${pl(c.hours,['год','год','год'])}`;
+}
+function isReviewActive(){
+ return bananaPreview||(!manualShowTasksInReview&&getCountdownParts().isPast);
+}
+
 const mt=(o,s)=>{
  const wipTxt=o.wip?` · в процесі ${o.wip}`:'';
  return`<span>${o.d} з ${o.n} завд.${wipTxt}${o.n?` · ${pc(o)}%`:''}${s&&s.ap!==false&&o.n?`, затверджено ${o.ap}`:''}</span><span>${fh(o.dh)} з ${fh(o.h)}</span>`;
@@ -823,7 +887,244 @@ const sum=()=>{
 const PAL=['#eda53a','#4a6cf0','#1fb5a3','#4cb85a','#e86aa0','#8a63dc','#29a6dc','#e5584a'];
 const addCard=()=>`<section class="card"><div class="add" style="border:0;padding:16px"><input placeholder="Назва нового предмета"><input type="color" class="clr" value="${PAL[S.length%PAL.length]}" title="Колір"><button class="btn p" data-act="adds">Додати предмет</button></div></section>`;
 const card=(s,ts)=>{const o=st(s.tasks),flt=q||fl!='all',op=OPEN.has(s.id)||flt,vis=op?ts:ts.slice(0,LIM),ap=s.ap!==false,done=s.tasks.length>0&&s.tasks.every(t=>t.s==2);return`<section class="card${done?' x-done':''}" data-sid="${s.id}" style="--c:${s.color}"><div class="ch"><span class="gh" data-drag="sub" tabindex="0" role="button" aria-label="Перетягнути предмет або натиснути стрілки вгору чи вниз" title="Перетягнути предмет"></span><input type="color" class="clr" value="${s.color}" data-f="color" title="Колір предмета"><input class="nm" value="${E(s.name)}" data-f="name" aria-label="Назва предмета"><button class="ib" data-act="delsub" title="Видалити предмет">Видалити</button></div><div class="meta">${mt(o,s)}</div><div class="pb"><i style="width:${pc(o)}%"></i></div>${tb(s,ap)}<ul>${vis.map(t=>`<li class="s${t.s}" data-tid="${t.id}"><span class="gh" data-drag="task" tabindex="0" role="button" aria-label="Перетягнути завдання або натиснути стрілки вгору чи вниз" title="Перетягнути завдання"></span><button class="st" data-act="st" title="Змінити статус (0 → 0.5 → 1)" aria-label="Змінити статус"></button><span class="nw"><input class="tn" value="${E(t.t)}" data-f="t" aria-label="Завдання"><button class="nb${t.n?' has':''}" data-act="note" title="Нотатка" aria-label="Нотатка">✎</button></span><label class="hr"><input type="number" min="0" step="0.5" placeholder="—" value="${t.h||''}" data-f="h" aria-label="Години">год</label><button class="ib" data-act="delt" title="Видалити завдання" aria-label="Видалити завдання">✕</button>${ap?`<div class="al"><button class="ap${t.a?' on':''}" data-act="ap" title="Натисніть, щоб змінити">${t.a?'✓ Затверджено':'Не затверджено'}</button></div>`:''}${OPENN.has(t.id)?`<div class="nt"><textarea rows="2" data-f="n" placeholder="Нотатка до завдання" aria-label="Нотатка">${E(t.n||'')}</textarea></div>`:''}</li>`).join('')||'<li class="empty">Завдань ще немає. Додайте перше нижче.</li>'}</ul>${ts.length>LIM&&!flt?`<button class="more" data-act="more">${op?'Згорнути':'Показати ще '+(ts.length-LIM)}</button>`:''}<div class="add"><input placeholder="Нове завдання"><input type="number" min="0" step="0.5" placeholder="год"><button class="btn p" data-act="addt">Додати</button></div>${trow(s)}</section>`};
-function render(){S=[...S.filter(s=>s.tasks.length),...S.filter(s=>!s.tasks.length)];sum();const f=q.toLowerCase();$('grid').innerHTML=S.map(s=>{const ts=s.tasks.filter(t=>(fl=='all'||t.s==fl)&&(!f||t.t.toLowerCase().includes(f)||s.name.toLowerCase().includes(f)));return(f||fl!='all')&&!ts.length?'':card(s,ts)}).join('')+addCard()}
+
+/* ---------- Артборд і галерея режиму перегляду ---------- */
+const DRAW_COLORS=['#151a2d','#4f5bd5','#e5584a','#1f9d6b','#eda53a','#e86aa0','#29a6dc','#8a63dc'];
+let rvArtworks=[];
+try{rvArtworks=JSON.parse(localStorage.getItem(REVIEW_ART_KEY))||[];if(!Array.isArray(rvArtworks))rvArtworks=[]}catch(e){rvArtworks=[]}
+
+function saveReviewArtLocal(){
+ try{localStorage.setItem(REVIEW_ART_KEY,JSON.stringify(rvArtworks.slice(0,36)))}catch(e){}
+}
+function mergeRemoteArtworks(){
+ try{
+  if(typeof cfgS!=='undefined'&&cfgS&&cfgS.review_gallery){
+   const rem=typeof cfgS.review_gallery==='string'?JSON.parse(cfgS.review_gallery):cfgS.review_gallery;
+   if(Array.isArray(rem)){
+    const map=new Map();
+    [...rem,...rvArtworks].forEach(item=>{
+     if(item&&item.id&&item.img)map.set(String(item.id),item);
+    });
+    rvArtworks=[...map.values()].sort((a,b)=>(Number(b.ts)||0)-(Number(a.ts)||0)).slice(0,36);
+    saveReviewArtLocal();
+   }
+  }
+ }catch(e){}
+}
+async function publishArtwork(imgData,caption){
+ const author=(typeof me!=='undefined'&&me&&typeof getMyNick==='function'&&stripTeamTag(getMyNick()))||'Учасник перегляду';
+ const entry={
+  id:uid(),
+  img:imgData,
+  caption:String(caption||'').trim().slice(0,90)||'Малюнок до перегляду',
+  author,
+  ts:Date.now()
+ };
+ rvArtworks=[entry,...rvArtworks].slice(0,36);
+ saveReviewArtLocal();
+ if(typeof cfgS!=='undefined'&&cfgS)cfgS.review_gallery=rvArtworks;
+ if(typeof sb!=='undefined'&&sb&&typeof me!=='undefined'&&me){
+  try{
+   await sb.from('settings').upsert({key:'review_gallery',value:rvArtworks},{onConflict:'key'});
+  }catch(e){}
+ }
+ return entry;
+}
+async function removeArtwork(id){
+ rvArtworks=rvArtworks.filter(x=>String(x.id)!==String(id));
+ saveReviewArtLocal();
+ if(typeof cfgS!=='undefined'&&cfgS)cfgS.review_gallery=rvArtworks;
+ if(typeof sb!=='undefined'&&sb&&typeof me!=='undefined'&&me){
+  try{
+   await sb.from('settings').upsert({key:'review_gallery',value:rvArtworks},{onConflict:'key'});
+  }catch(e){}
+ }
+}
+
+function renderReviewGalleryList(){
+ const box=$('rv-gal');
+ if(!box)return;
+ mergeRemoteArtworks();
+ if(!rvArtworks.length){
+  box.innerHTML='<p class="mu" style="margin:0;grid-column:1/-1">Галерея ще порожня — намалюй першу картинку на артборді вище та надішли всім.</p>';
+  return;
+ }
+ box.innerHTML=rvArtworks.map(it=>{
+  const dt=it.ts?new Date(Number(it.ts)).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}):'';
+  return`<article class="rv-item" data-aid="${E(it.id)}">
+   <img src="${it.img}" alt="${E(it.caption||'Малюнок')}">
+   <div class="rv-item-body">
+    <div class="rv-item-cap">${E(it.caption||'Малюнок до перегляду')}</div>
+    <div class="rv-item-meta"><span>${E(it.author||'Учасник')}${dt?' · '+E(dt):''}</span><button type="button" class="rv-del" data-del-art="${E(it.id)}" title="Прибрати">✕</button></div>
+   </div>
+  </article>`;
+ }).join('');
+ box.querySelectorAll('[data-del-art]').forEach(btn=>{
+  btn.onclick=async()=>{
+   await removeArtwork(btn.dataset.delArt);
+   renderReviewGalleryList();
+   toast('Картинку прибрано з галереї');
+  };
+ });
+}
+
+function mountReviewBoard(){
+ const stage=$('rv-stage');
+ if(!stage)return;
+ const title=(typeof cfgS!=='undefined'&&cfgS&&cfgS.review_title)||'Перегляд (вивішування робіт)';
+ stage.innerHTML=`
+  <div class="rv-banner">
+   <div>
+    <div class="rv-banner-title">🎨 Режим перегляду: ${E(title)}</div>
+    <div class="rv-banner-sub">${bananaPreview?'Тестовий показ активовано через пошук («бананчик»). Усі трекери й завдання приховано.':'Час вивішування настав — трекери й завдання прибрано, відкрито спільний артборд.'}</div>
+   </div>
+   <button type="button" class="btn p" id="rv-go-tasks">Перейти до завдань</button>
+  </div>
+  <section class="rv-board">
+   <div class="rv-board-hd">
+    <h2>Артборд перегляду</h2>
+    <span class="mu">Намалюй скетч, мемасик або привітання й надішли всім</span>
+   </div>
+   <div class="rv-studio">
+    <div class="rv-canvas-box">
+     <canvas class="rv-canvas" id="rv-cv" width="640" height="480"></canvas>
+     <div class="rv-tools">
+      <div class="rv-swatches" id="rv-swatches">${DRAW_COLORS.map((c,i)=>`<button type="button" class="rv-sw${i===0?' on':''}" data-c="${c}" style="background:${c}" aria-label="Колір ${i+1}"></button>`).join('')}</div>
+      <button type="button" class="btn" id="rv-pen" style="padding:5px 10px;font-size:12.5px">✏️ Пензель</button>
+      <button type="button" class="btn" id="rv-er" style="padding:5px 10px;font-size:12.5px">🧽 Гумка</button>
+      <label class="mu" style="font-size:12px;display:inline-flex;align-items:center;gap:4px">Товщина <input type="range" id="rv-sz" min="2" max="24" value="5" style="width:72px"></label>
+      <button type="button" class="btn" id="rv-clr" style="padding:5px 10px;font-size:12.5px">Очистити</button>
+     </div>
+    </div>
+    <div class="rv-side">
+     <div>
+      <label for="rv-cap">Підпис до картинки</label>
+      <input type="text" id="rv-cap" maxlength="90" placeholder="Наприклад: усім спокійного вивішування!">
+     </div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn p" id="rv-send" style="flex:1">📨 Відправити всім</button>
+      <button type="button" class="btn" id="rv-dl" title="Зберегти PNG">💾 PNG</button>
+     </div>
+     <div class="mu" style="font-size:12px;line-height:1.45">Малюнок з’явиться у галереї нижче та синхронізується для всіх учасників з акаунтом.</div>
+    </div>
+   </div>
+  </section>
+  <section>
+   <div class="rv-gal-hd">
+    <h3>Галерея робіт і скетчів</h3>
+    <span class="mu" id="rv-cd-hint">До події: ${E(formatCountdownText())}</span>
+   </div>
+   <div class="rv-gal" id="rv-gal"></div>
+  </section>
+  <div class="rv-exit-bar" style="margin-top:18px">
+   <span class="mu">Потрібно швидко перевірити список предметів або пунктів?</span>
+   <button type="button" class="btn" id="rv-go-tasks-2">Перейти до завдань</button>
+  </div>`;
+
+ const cvEl=$('rv-cv'),ctx=cvEl.getContext('2d');
+ ctx.fillStyle='#ffffff';
+ ctx.fillRect(0,0,cvEl.width,cvEl.height);
+ ctx.lineCap='round';ctx.lineJoin='round';
+
+ let color=DRAW_COLORS[0],eraser=false,drawing=false,lx=0,ly=0;
+ const pos=e=>{
+  const r=cvEl.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*cvEl.width/r.width,y:(e.clientY-r.top)*cvEl.height/r.height};
+ };
+ cvEl.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  drawing=true;
+  const p=pos(e);lx=p.x;ly=p.y;
+  ctx.strokeStyle=eraser?'#ffffff':color;
+  ctx.lineWidth=Number($('rv-sz').value)||5;
+  ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.01,p.y);ctx.stroke();
+ });
+ addEventListener('pointermove',e=>{
+  if(!drawing)return;
+  const p=pos(e);
+  ctx.strokeStyle=eraser?'#ffffff':color;
+  ctx.lineWidth=Number($('rv-sz').value)||5;
+  ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p.x,p.y);ctx.stroke();
+  lx=p.x;ly=p.y;
+ });
+ addEventListener('pointerup',()=>{drawing=false});
+ addEventListener('pointercancel',()=>{drawing=false});
+
+ $('rv-swatches').onclick=e=>{
+  const b=e.target.closest('.rv-sw');if(!b)return;
+  eraser=false;color=b.dataset.c;
+  $('rv-swatches').querySelectorAll('.rv-sw').forEach(x=>x.classList.toggle('on',x===b));
+  $('rv-pen').classList.add('p');$('rv-er').classList.remove('p');
+ };
+ $('rv-pen').onclick=()=>{eraser=false;$('rv-pen').classList.add('p');$('rv-er').classList.remove('p')};
+ $('rv-er').onclick=()=>{eraser=true;$('rv-er').classList.add('p');$('rv-pen').classList.remove('p')};
+ $('rv-clr').onclick=()=>{
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cvEl.width,cvEl.height);
+ };
+ $('rv-dl').onclick=()=>{
+  const a=document.createElement('a');
+  a.download='pereglyad-artboard.png';
+  a.href=cvEl.toDataURL('image/png');
+  a.click();
+ };
+ $('rv-send').onclick=async()=>{
+  const cap=($('rv-cap')&&$('rv-cap').value)||'';
+  const dataUrl=cvEl.toDataURL('image/jpeg',.82);
+  await publishArtwork(dataUrl,cap);
+  if($('rv-cap'))$('rv-cap').value='';
+  renderReviewGalleryList();
+  try{burst(65)}catch(e){}
+  sfx.done();
+  toast('Картинку надіслано в галерею перегляду 🎨');
+  catSay('О-о, новий шедевр у галереї! Я б теж намалювала, але лапками зручніше перекидати мишку 🐾','happy',true);
+ };
+
+ const goTasks=()=>{
+  if(bananaPreview){
+   bananaPreview=false;
+   const qEl=$('q');
+   if(qEl&&qEl.value.trim().toLowerCase()==='бананчик'){qEl.value='';q=''}
+  }else{
+   manualShowTasksInReview=true;
+  }
+  render();
+ };
+ $('rv-go-tasks').onclick=goTasks;
+ $('rv-go-tasks-2').onclick=goTasks;
+ renderReviewGalleryList();
+}
+
+function syncReviewModeVisibility(){
+ const active=isReviewActive();
+ const sumEl=$('sum'),grpEl=$('grp'),toolsEl=$('q')&&$('q').closest('.tools'),gridEl=$('grid'),rvEl=$('rv-stage');
+ if(sumEl)sumEl.hidden=active;
+ if(grpEl)grpEl.hidden=active;
+ if(toolsEl)toolsEl.hidden=active;
+ if(gridEl)gridEl.hidden=active;
+ if(rvEl){
+  rvEl.hidden=!active;
+  if(active){
+   if(!rvEl.dataset.mounted){mountReviewBoard();rvEl.dataset.mounted='1'}
+   else{
+    renderReviewGalleryList();
+    const h=$('rv-cd-hint');
+    if(h)h.textContent='До події: '+formatCountdownText();
+   }
+  }else{
+   delete rvEl.dataset.mounted;
+   rvEl.innerHTML='';
+  }
+ }
+}
+
+function render(){
+ S=[...S.filter(s=>s.tasks.length),...S.filter(s=>!s.tasks.length)];
+ sum();
+ syncReviewModeVisibility();
+ if(isReviewActive())return;
+ const f=q.toLowerCase();
+ $('grid').innerHTML=S.map(s=>{const ts=s.tasks.filter(t=>(fl=='all'||t.s==fl)&&(!f||t.t.toLowerCase().includes(f)||s.name.toLowerCase().includes(f)));return(f||fl!='all')&&!ts.length?'':card(s,ts)}).join('')+addCard();
+}
 const upd=(sc,s)=>{const o=st(s.tasks);sc.querySelector('.meta').innerHTML=mt(o,s);sc.querySelector('.pb i').style.width=pc(o)+'%';sc.style.setProperty('--c',s.color);sc.classList.toggle('x-done',!!(s.tasks.length&&s.tasks.every(t=>t.s==2)))};
 const G=$('grid');
 G.addEventListener('click',e=>{
@@ -929,8 +1230,19 @@ G.addEventListener('pointerdown',e=>{
  D={k:h.dataset.drag,el,g,dx:e.clientX-r.left,dy:e.clientY-r.top};
  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',cx);tick()});
 $('q').oninput=e=>{
- q=e.target.value;render();
+ q=e.target.value;
  const ql=q.trim().toLowerCase();
+ if(ql==='бананчик'){
+  bananaPreview=true;
+  manualShowTasksInReview=false;
+  render();
+  catSay('Бананчик спрацював! Відкриваю режим перегляду й артборд 🍌🎨','happy',true);
+  return;
+ }
+ if(bananaPreview){
+  bananaPreview=false;
+ }
+ render();
  if(ql==='рибка'||ql==='fish'){catSay('Тсс... рибка ><(((º> знайдена в пошуку. Нікому не кажи 🐟','happy',true);return}
  if(ql==='смольський'){catSay('Смольський зачувся... чи то лише мені здалося? 😼','happy',false);return}
  if(ql==='романко'){catSay('Романко вже тримає олівець напоготові ✏️','happy',false);return}
@@ -1074,11 +1386,12 @@ function renderBadge(icon,bg,cls='av-sm'){
  return`<span class="av-badge ${cls}" style="background:${E(styleBg)}" aria-hidden="true">${E(ic)}</span>`;
 }
 function cd(){
- const d=cfgS.review_date||RD,t=cfgS.review_title||'Перегляд (вивішування робіт)',a=new Date(d+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);
- const k=Math.round((a-n)/864e5);if(isNaN(k))return'';
- const label=k>0?k+' '+pl(k,['день','дні','днів']):k==0?'Сьогодні':'Відбувся';
- const dateStr=a.toLocaleDateString('uk-UA',{day:'numeric',month:'long'});
- return`<div class="tile shared"><div class="tile-top"><small>Відлік до події</small><span class="badge">Дедлайн</span></div><div class="cd-big"><b>${label}</b></div><div class="cd-ev"><span>${E(t)}</span><strong>${dateStr}</strong></div></div>`}
+ const t=cfgS.review_title||'Перегляд (вивішування робіт)';
+ const c=getCountdownParts();
+ const label=formatCountdownText();
+ const dateStr=c.target.toLocaleDateString('uk-UA',{day:'numeric',month:'long'});
+ return`<div class="tile shared"><div class="tile-top"><small>Відлік до події</small><span class="badge">Дедлайн</span></div><div class="cd-big"><b>${E(label)}</b></div><div class="cd-ev"><span>${E(t)}</span><strong>${E(dateStr)}</strong></div></div>`
+}
 function gtile(){
  if(!me){
   return`<div class="tile shared"><div class="tile-top"><small>Середній по групі</small><span class="badge">Приховано</span></div><div class="stat-row"><b>•••</b><span class="mu">дані групи</span></div><div class="pb grp-pb" style="margin-top:10px"><i style="width:45%;opacity:.35"></i></div><p class="guest-note">${E(GUEST_LOCK_MSG)} <button type="button" class="guest-lnk" data-open-auth="1">Зареєструватися / Увійти</button></p></div>`;
@@ -1189,6 +1502,7 @@ function trow(s){
  return`<div class="tr"><button class="tired${mine?' on':''}" data-act="tired" aria-pressed="${mine?'true':'false'}">${mine?TIRED_UNDO:TIRED_LABEL}</button><span class="mu">${trTxt(s)}</span></div>`}
 function refreshShared(){
  grp();
+ syncReviewModeVisibility();
  document.querySelectorAll('.card[data-sid]').forEach(sc=>{
   const s=S.find(x=>x.id==sc.dataset.sid);if(!s)return;
   const sp=sc.querySelector('.tr span:last-child');if(sp&&me)sp.textContent=trTxt(s);
@@ -1321,7 +1635,8 @@ function sharedOff(){
  ch=null;clearInterval(pt);pt=null;clearInterval(hbTimer);hbTimer=null;people=[];tiredRows=[];share=true;lastS='';profReady=false;profSynced=false;
  $('prof-btn').hidden=true;
  if($('st-priv-box'))$('st-priv-box').hidden=true}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();if(me&&ready){pingPresence();pushStats(true);loadShared()}}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();if(me&&ready){pingPresence();pushStats(true);loadShared()}render()}});
+setInterval(()=>{if(!manualShowTasksInReview||!getCountdownParts().isPast){render()}},30000);
 
 /* ---------- Конфеті ---------- */
 let cv=null;
@@ -1525,17 +1840,16 @@ function catSubjectDone(s){
 }
 function catStatusLine(){
  const o=sharedStatsSnapshot(S),p=o.pct,left=Math.max(0,Math.round((o.n-o.pts)*10)/10),hrs=Math.max(0,st(S.flatMap(s=>s.tasks)).h-o.dh);
- const a=new Date((cfgS.review_date||RD)+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);
- const k=Math.round((a-n)/864e5),dd=k+' '+pl(k,['день','дні','днів']),lf=fpts(left)+' '+pl(Math.ceil(left),['завдання','завдання','завдань']);
+ const c=getCountdownParts(),dd=formatCountdownText(),lf=fpts(left)+' '+pl(Math.ceil(left),['завдання','завдання','завдань']);
+ if(isReviewActive())return'Режим перегляду увімкнено! Можна помалювати на артборді 🎨';
  if(!o.n)return'Список порожній. Підозріло спокійно... додай хоч одне завдання 🐾';
  if(left<=0)return'Усе виконано! Можна з чистою совістю лягти на клавіатуру 🏆';
- if(isNaN(k))return`Готово ${p}%, лишилось ${lf}. Рухаємось 🐾`;
- if(k<0)return'Перегляд позаду. Тепер можна видихнути й помуркотіти 🐾';
- if(k==0)return'Сьогодні перегляд! Дихай, вивішуй роботи й не гризи нігті від хвилювання 🎨';
- if(k<=3&&p<70)return`До перегляду ${dd}, а готово ${p}%. Без паніки: по одному завданню за раз 😼`;
- if(k<=3)return`${dd} до перегляду і ${p}% готово. Фінішна пряма, не гальмуй 🏁`;
+ if(c.isPast)return'Час вивішування настав! Можна видихнути й помуркотіти 🐾';
+ if(c.days==0&&c.hours<=6)return`Лишилось ${dd} до події! Дихай, вивішуй роботи й не гризи нігті 🎨`;
+ if(c.days<=3&&p<70)return`До події ${dd}, а готово ${p}%. Без паніки: по одному завданню за раз 😼`;
+ if(c.days<=3)return`${dd} до події і ${p}% готово. Фінішна пряма, не гальмуй 🏁`;
  if(hrs>0)return`Лишилось ${lf} і десь ${fh(hrs)} роботи. Це менше, ніж здається 🐾`;
- return`Готово ${p}%, лишилось ${lf}, до перегляду ${dd}. Усе під контролем 🐾`}
+ return`Готово ${p}%, лишилось ${lf}, до події ${dd}. Усе під контролем 🐾`}
 function catMilestone(){
  const p=sharedStatsSnapshot(S).pct,prev=lastPctSeen;lastPctSeen=p;
  if(prev==null)return false;
@@ -2183,6 +2497,9 @@ function onSum(){
  if(typeof cfgS!=='undefined'&&cfgS&&typeof cfgS.tyler_photo==='string'&&cfgS.tyler_photo!==tylerPhoto){
   tylerPhoto=cfgS.tyler_photo;
   renderTylerPhotoPreview();
+ }
+ if(typeof renderReviewGalleryList==='function'&&$('rv-gal')){
+  renderReviewGalleryList();
  }
 }
 window.ySyncShared=onSum;
