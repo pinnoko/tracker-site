@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-u
 .top-acts{position:relative;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 h1{font-size:28px;letter-spacing:-.025em;margin:0}
 .sub{color:var(--mu);margin:2px 0 0}
-.btn{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;padding:8px 14px;font:inherit;font-weight:500;cursor:pointer;transition:border-color .18s ease,background-color .18s ease,transform .12s ease;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;padding:8px 14px;font:inherit;font-weight:500;cursor:pointer;transition:border-color .18s ease,background-color .18s ease,transform .12s ease}
 .btn:hover{border-color:var(--ac)}
 .btn:active{transform:scale(.98)}
 .btn.p{background:var(--ac);border-color:var(--ac);color:var(--bg)}
@@ -80,7 +80,7 @@ h1{font-size:28px;letter-spacing:-.025em;margin:0}
 .grp-row .sub-act{font-size:11px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .grp-row .pct{font-size:13px;font-weight:700;color:var(--tx);min-width:36px;text-align:right;flex:none}
 
-/* Модальне вікно профілю */
+/* Модальне вікно профілю (свій редактор і перегляд інших) */
 .prof-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .prof-name{margin:0;font-size:20px;letter-spacing:-.02em}
 .prof-meta{font-size:12.5px;color:var(--mu);margin-top:2px}
@@ -103,7 +103,7 @@ h1{font-size:28px;letter-spacing:-.025em;margin:0}
 .guest-lnk{border:0;background:none;color:var(--ac);font:inherit;font-size:12.5px;font-weight:600;padding:0;text-decoration:underline;cursor:pointer}
 .tile b{font-size:28px;letter-spacing:-.025em;line-height:1.15}
 .stat-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.cd-big{display:flex;align-items:baseline;gap:8px;margin-top:2px;flex-wrap:wrap}
+.cd-big{display:flex;align-items:baseline;gap:8px;margin-top:2px}
 .cd-ev{margin-top:auto;padding-top:10px;border-top:1px solid var(--ln);font-size:12.5px;color:var(--mu);display:flex;justify-content:space-between;gap:8px;align-items:center}
 .cd-ev strong{color:var(--tx);font-weight:600}
 .tired-list{margin-top:10px;padding-top:8px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:5px}
@@ -235,36 +235,6 @@ li{flex-wrap:wrap}
 .y-lb-who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .y-lb-sc{font-weight:700;color:var(--ac);white-space:nowrap}
 
-/* Артборд і галерея режиму перегляду */
-.rv-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--ac) 10%,var(--sf));border:1px solid color-mix(in srgb,var(--ac) 35%,var(--ln));margin-bottom:18px}
-.rv-banner-title{font-weight:700;font-size:14.5px}
-.rv-banner-sub{font-size:12.5px;color:var(--mu)}
-.rv-board{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:20px;box-shadow:var(--sh);margin-bottom:22px}
-.rv-board-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.rv-board-hd h2{margin:0;font-size:20px;letter-spacing:-.02em}
-.rv-studio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.9fr);gap:18px;align-items:start}
-@media (max-width:860px){.rv-studio{grid-template-columns:1fr}}
-.rv-canvas-box{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:12px}
-.rv-canvas{display:block;width:100%;aspect-ratio:4/3;background:#ffffff;border-radius:10px;border:1px solid var(--ln);cursor:crosshair;touch-action:none}
-.rv-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.rv-swatches{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.rv-sw{width:24px;height:24px;border-radius:99px;border:2px solid transparent;cursor:pointer;padding:0}
-.rv-sw.on{border-color:var(--tx);transform:scale(1.1)}
-.rv-side{display:flex;flex-direction:column;gap:10px;background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:14px}
-.rv-side label{display:block;font-size:12px;font-weight:600;color:var(--mu)}
-.rv-side input[type="text"]{width:100%;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;padding:9px 12px;font:inherit;margin-top:4px}
-.rv-gal-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
-.rv-gal-hd h3{margin:0;font-size:17px;letter-spacing:-.015em}
-.rv-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.rv-item{background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
-.rv-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff;border-bottom:1px solid var(--ln)}
-.rv-item-body{padding:11px 13px;display:flex;flex-direction:column;gap:4px}
-.rv-item-cap{font-weight:600;font-size:13.5px;word-break:break-word}
-.rv-item-meta{font-size:11.5px;color:var(--mu);display:flex;justify-content:space-between;gap:8px;align-items:center}
-.rv-del{border:0;background:none;color:var(--mu);cursor:pointer;font-size:12px;padding:2px 6px;border-radius:6px}
-.rv-del:hover{color:var(--no);background:var(--bg)}
-.rv-exit-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:14px;background:var(--sf);border:1px solid var(--ln)}
-
 .x-cv{position:fixed;inset:0;pointer-events:none;z-index:250}
 .x-top-btn{position:fixed;left:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:165;border:1px solid var(--ln);background:var(--sf);color:var(--tx);box-shadow:var(--sh);border-radius:99px;padding:7px 13px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,border-color .18s ease}
 .x-top-btn.show{opacity:.9;transform:translateY(0);pointer-events:auto}
@@ -382,7 +352,6 @@ li{flex-wrap:wrap}
  <input type="search" id="q" placeholder="Пошук за завданням або предметом">
  <div class="seg" id="seg"><button data-fl="all" class="on">Усі</button><button data-fl="0">Не виконані</button><button data-fl="1">В процесі</button><button data-fl="2">Виконані</button></div>
 </div>
-<div id="rv-stage" hidden></div>
 <div class="grid" id="grid"></div>
 </div>
 <button type="button" class="x-top-btn" id="x-top-btn" title="На початок сторінки">↑ Вгору</button>
@@ -521,7 +490,7 @@ li{flex-wrap:wrap}
 </div>
 
 <script>
-const $=id=>document.getElementById(id),KEY='study-tracker-v1',NICK_KEY='study-tracker-nick',PROF_META_KEY='study-tracker-prof-meta-v1',CAT_KEY='study-tracker-aska-hide',TEAM_KEY='study-tracker-aska-team',SND_KEY='study-tracker-snd',WNT_KEY='study-tracker-winter-v2',TYLER_PHOTO_KEY='study-tracker-tyler-photo',NTF_SEEN_KEY='study-tracker-ntf-seen-v2',REVIEW_ART_KEY='study-tracker-review-art-v1',uid=()=>Math.random().toString(36).slice(2,9);
+const $=id=>document.getElementById(id),KEY='study-tracker-v1',NICK_KEY='study-tracker-nick',PROF_META_KEY='study-tracker-prof-meta-v1',CAT_KEY='study-tracker-aska-hide',TEAM_KEY='study-tracker-aska-team',SND_KEY='study-tracker-snd',WNT_KEY='study-tracker-winter-v2',TYLER_PHOTO_KEY='study-tracker-tyler-photo',NTF_SEEN_KEY='study-tracker-ntf-seen-v2',uid=()=>Math.random().toString(36).slice(2,9);
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mk=(name,color,a)=>({id:uid(),name,color,tasks:a.map(x=>({id:uid(),t:x[0],h:x[1],s:x[2]}))});
 const PROJ_STICKERS_TASK='Підготувати стікери до друку і надіслати старості';
@@ -531,7 +500,6 @@ const GLOBAL_SUBJECTS=[
 ];
 const SHARED_MANDATORY_TASKS=[{subj:'проєктування',title:PROJ_STICKERS_TASK},...GLOBAL_SUBJECTS.flatMap(g=>g.tasks.map(t=>({subj:g.name.trim().toLowerCase(),title:t[0]})))];
 const SITE_UPDATES=[
- {id:'review-artboard-4th',text:'Додано відлік у днях і годинах до 4 числа та артборд із галереєю для режиму перегляду (тест через «бананчик» у пошуку).',tag:'Перегляд · Нове'},
  {id:'activity-independent-2026-11-27',text:'Активність учасників («... тому» та історія за 7 днів) тепер бере реальний час останнього візиту з бази і не збивається після оновлень HTML.',tag:'Активність · Оновлено'},
  {id:'half-task-pct-2026-11-27',text:'Завдання в процесі («Наполовину») дають половину відсотків і годин — рейтинг і загальний прогрес перераховуються відповідно.',tag:'Прогрес · Оновлено'},
  {id:'profiles-v1-2026-11-26',text:'Додано акаунти з профілем (ніком, описом, фоном та іконкою), останньою активністю, метриками закритих завдань за сьогодні/вчора/тиждень та переглядом профілів учасників.',tag:'Профілі · Нове'},
@@ -819,7 +787,7 @@ function applyWinter(on){
 }
 addEventListener('resize',()=>{if(winterOn&&snowCv){snowCv.width=innerWidth;snowCv.height=innerHeight;initFlakes()}},{passive:true});
 
-let S,q='',fl='all',pend=null,askaTeam='both',bananaPreview=false,manualShowTasksInReview=false;
+let S,q='',fl='all',pend=null,askaTeam='both';
 try{const t=localStorage.getItem(TEAM_KEY);if(t==='smol'||t==='rom'||t==='both')askaTeam=t}catch(e){}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(S))S=seed();
@@ -840,38 +808,6 @@ const st=a=>{
 const fh=n=>Math.round(n*10)/10+' год';
 const fpts=n=>{const r=Math.round(n*10)/10;return Number.isInteger(r)?String(r):r.toFixed(1).replace('.',',')};
 const pc=o=>o.n?Math.min(100,Math.round(o.pts/o.n*100)):0;
-
-/* ---------- Час перегляду: 4 число, ранкова година 10:00 без виведення "10.00" в тексті ---------- */
-const REVIEW_HOUR=10;
-function getReviewTargetDate(){
- const raw=(typeof cfgS!=='undefined'&&cfgS&&cfgS.review_date)?String(cfgS.review_date).trim():'2026-12-04';
- const m=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
- if(m)return new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),REVIEW_HOUR,0,0,0);
- const d=new Date(raw);
- if(Number.isFinite(d.getTime()))return new Date(d.getFullYear(),d.getMonth(),d.getDate(),REVIEW_HOUR,0,0,0);
- return new Date(2026,11,4,REVIEW_HOUR,0,0,0);
-}
-function getCountdownParts(now=new Date()){
- const target=getReviewTargetDate();
- const diffMs=target.getTime()-now.getTime();
- const totalHours=Math.floor(diffMs/36e5);
- const days=Math.floor(totalHours/24);
- const hours=Math.max(0,totalHours-days*24);
- return{target,diffMs,days,hours,isPast:diffMs<=0};
-}
-function formatCountdownText(now=new Date()){
- const c=getCountdownParts(now);
- if(c.isPast)return'Час вивішування настав';
- if(c.days<=0){
-  const h=Math.max(1,c.hours);
-  return`${h} ${pl(h,['година','години','годин'])}`;
- }
- return`${c.days} ${pl(c.days,['день','дні','днів'])} ${c.hours} ${pl(c.hours,['год','год','год'])}`;
-}
-function isReviewActive(){
- return bananaPreview||(!manualShowTasksInReview&&getCountdownParts().isPast);
-}
-
 const mt=(o,s)=>{
  const wipTxt=o.wip?` · в процесі ${o.wip}`:'';
  return`<span>${o.d} з ${o.n} завд.${wipTxt}${o.n?` · ${pc(o)}%`:''}${s&&s.ap!==false&&o.n?`, затверджено ${o.ap}`:''}</span><span>${fh(o.dh)} з ${fh(o.h)}</span>`;
@@ -887,244 +823,7 @@ const sum=()=>{
 const PAL=['#eda53a','#4a6cf0','#1fb5a3','#4cb85a','#e86aa0','#8a63dc','#29a6dc','#e5584a'];
 const addCard=()=>`<section class="card"><div class="add" style="border:0;padding:16px"><input placeholder="Назва нового предмета"><input type="color" class="clr" value="${PAL[S.length%PAL.length]}" title="Колір"><button class="btn p" data-act="adds">Додати предмет</button></div></section>`;
 const card=(s,ts)=>{const o=st(s.tasks),flt=q||fl!='all',op=OPEN.has(s.id)||flt,vis=op?ts:ts.slice(0,LIM),ap=s.ap!==false,done=s.tasks.length>0&&s.tasks.every(t=>t.s==2);return`<section class="card${done?' x-done':''}" data-sid="${s.id}" style="--c:${s.color}"><div class="ch"><span class="gh" data-drag="sub" tabindex="0" role="button" aria-label="Перетягнути предмет або натиснути стрілки вгору чи вниз" title="Перетягнути предмет"></span><input type="color" class="clr" value="${s.color}" data-f="color" title="Колір предмета"><input class="nm" value="${E(s.name)}" data-f="name" aria-label="Назва предмета"><button class="ib" data-act="delsub" title="Видалити предмет">Видалити</button></div><div class="meta">${mt(o,s)}</div><div class="pb"><i style="width:${pc(o)}%"></i></div>${tb(s,ap)}<ul>${vis.map(t=>`<li class="s${t.s}" data-tid="${t.id}"><span class="gh" data-drag="task" tabindex="0" role="button" aria-label="Перетягнути завдання або натиснути стрілки вгору чи вниз" title="Перетягнути завдання"></span><button class="st" data-act="st" title="Змінити статус (0 → 0.5 → 1)" aria-label="Змінити статус"></button><span class="nw"><input class="tn" value="${E(t.t)}" data-f="t" aria-label="Завдання"><button class="nb${t.n?' has':''}" data-act="note" title="Нотатка" aria-label="Нотатка">✎</button></span><label class="hr"><input type="number" min="0" step="0.5" placeholder="—" value="${t.h||''}" data-f="h" aria-label="Години">год</label><button class="ib" data-act="delt" title="Видалити завдання" aria-label="Видалити завдання">✕</button>${ap?`<div class="al"><button class="ap${t.a?' on':''}" data-act="ap" title="Натисніть, щоб змінити">${t.a?'✓ Затверджено':'Не затверджено'}</button></div>`:''}${OPENN.has(t.id)?`<div class="nt"><textarea rows="2" data-f="n" placeholder="Нотатка до завдання" aria-label="Нотатка">${E(t.n||'')}</textarea></div>`:''}</li>`).join('')||'<li class="empty">Завдань ще немає. Додайте перше нижче.</li>'}</ul>${ts.length>LIM&&!flt?`<button class="more" data-act="more">${op?'Згорнути':'Показати ще '+(ts.length-LIM)}</button>`:''}<div class="add"><input placeholder="Нове завдання"><input type="number" min="0" step="0.5" placeholder="год"><button class="btn p" data-act="addt">Додати</button></div>${trow(s)}</section>`};
-
-/* ---------- Артборд і галерея режиму перегляду ---------- */
-const DRAW_COLORS=['#151a2d','#4f5bd5','#e5584a','#1f9d6b','#eda53a','#e86aa0','#29a6dc','#8a63dc'];
-let rvArtworks=[];
-try{rvArtworks=JSON.parse(localStorage.getItem(REVIEW_ART_KEY))||[];if(!Array.isArray(rvArtworks))rvArtworks=[]}catch(e){rvArtworks=[]}
-
-function saveReviewArtLocal(){
- try{localStorage.setItem(REVIEW_ART_KEY,JSON.stringify(rvArtworks.slice(0,36)))}catch(e){}
-}
-function mergeRemoteArtworks(){
- try{
-  if(typeof cfgS!=='undefined'&&cfgS&&cfgS.review_gallery){
-   const rem=typeof cfgS.review_gallery==='string'?JSON.parse(cfgS.review_gallery):cfgS.review_gallery;
-   if(Array.isArray(rem)){
-    const map=new Map();
-    [...rem,...rvArtworks].forEach(item=>{
-     if(item&&item.id&&item.img)map.set(String(item.id),item);
-    });
-    rvArtworks=[...map.values()].sort((a,b)=>(Number(b.ts)||0)-(Number(a.ts)||0)).slice(0,36);
-    saveReviewArtLocal();
-   }
-  }
- }catch(e){}
-}
-async function publishArtwork(imgData,caption){
- const author=(typeof me!=='undefined'&&me&&typeof getMyNick==='function'&&stripTeamTag(getMyNick()))||'Учасник перегляду';
- const entry={
-  id:uid(),
-  img:imgData,
-  caption:String(caption||'').trim().slice(0,90)||'Малюнок до перегляду',
-  author,
-  ts:Date.now()
- };
- rvArtworks=[entry,...rvArtworks].slice(0,36);
- saveReviewArtLocal();
- if(typeof cfgS!=='undefined'&&cfgS)cfgS.review_gallery=rvArtworks;
- if(typeof sb!=='undefined'&&sb&&typeof me!=='undefined'&&me){
-  try{
-   await sb.from('settings').upsert({key:'review_gallery',value:rvArtworks},{onConflict:'key'});
-  }catch(e){}
- }
- return entry;
-}
-async function removeArtwork(id){
- rvArtworks=rvArtworks.filter(x=>String(x.id)!==String(id));
- saveReviewArtLocal();
- if(typeof cfgS!=='undefined'&&cfgS)cfgS.review_gallery=rvArtworks;
- if(typeof sb!=='undefined'&&sb&&typeof me!=='undefined'&&me){
-  try{
-   await sb.from('settings').upsert({key:'review_gallery',value:rvArtworks},{onConflict:'key'});
-  }catch(e){}
- }
-}
-
-function renderReviewGalleryList(){
- const box=$('rv-gal');
- if(!box)return;
- mergeRemoteArtworks();
- if(!rvArtworks.length){
-  box.innerHTML='<p class="mu" style="margin:0;grid-column:1/-1">Галерея ще порожня — намалюй першу картинку на артборді вище та надішли всім.</p>';
-  return;
- }
- box.innerHTML=rvArtworks.map(it=>{
-  const dt=it.ts?new Date(Number(it.ts)).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}):'';
-  return`<article class="rv-item" data-aid="${E(it.id)}">
-   <img src="${it.img}" alt="${E(it.caption||'Малюнок')}">
-   <div class="rv-item-body">
-    <div class="rv-item-cap">${E(it.caption||'Малюнок до перегляду')}</div>
-    <div class="rv-item-meta"><span>${E(it.author||'Учасник')}${dt?' · '+E(dt):''}</span><button type="button" class="rv-del" data-del-art="${E(it.id)}" title="Прибрати">✕</button></div>
-   </div>
-  </article>`;
- }).join('');
- box.querySelectorAll('[data-del-art]').forEach(btn=>{
-  btn.onclick=async()=>{
-   await removeArtwork(btn.dataset.delArt);
-   renderReviewGalleryList();
-   toast('Картинку прибрано з галереї');
-  };
- });
-}
-
-function mountReviewBoard(){
- const stage=$('rv-stage');
- if(!stage)return;
- const title=(typeof cfgS!=='undefined'&&cfgS&&cfgS.review_title)||'Перегляд (вивішування робіт)';
- stage.innerHTML=`
-  <div class="rv-banner">
-   <div>
-    <div class="rv-banner-title">🎨 Режим перегляду: ${E(title)}</div>
-    <div class="rv-banner-sub">${bananaPreview?'Тестовий показ активовано через пошук («бананчик»). Усі трекери й завдання приховано.':'Час вивішування настав — трекери й завдання прибрано, відкрито спільний артборд.'}</div>
-   </div>
-   <button type="button" class="btn p" id="rv-go-tasks">Перейти до завдань</button>
-  </div>
-  <section class="rv-board">
-   <div class="rv-board-hd">
-    <h2>Артборд перегляду</h2>
-    <span class="mu">Намалюй скетч, мемасик або привітання й надішли всім</span>
-   </div>
-   <div class="rv-studio">
-    <div class="rv-canvas-box">
-     <canvas class="rv-canvas" id="rv-cv" width="640" height="480"></canvas>
-     <div class="rv-tools">
-      <div class="rv-swatches" id="rv-swatches">${DRAW_COLORS.map((c,i)=>`<button type="button" class="rv-sw${i===0?' on':''}" data-c="${c}" style="background:${c}" aria-label="Колір ${i+1}"></button>`).join('')}</div>
-      <button type="button" class="btn" id="rv-pen" style="padding:5px 10px;font-size:12.5px">✏️ Пензель</button>
-      <button type="button" class="btn" id="rv-er" style="padding:5px 10px;font-size:12.5px">🧽 Гумка</button>
-      <label class="mu" style="font-size:12px;display:inline-flex;align-items:center;gap:4px">Товщина <input type="range" id="rv-sz" min="2" max="24" value="5" style="width:72px"></label>
-      <button type="button" class="btn" id="rv-clr" style="padding:5px 10px;font-size:12.5px">Очистити</button>
-     </div>
-    </div>
-    <div class="rv-side">
-     <div>
-      <label for="rv-cap">Підпис до картинки</label>
-      <input type="text" id="rv-cap" maxlength="90" placeholder="Наприклад: усім спокійного вивішування!">
-     </div>
-     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn p" id="rv-send" style="flex:1">📨 Відправити всім</button>
-      <button type="button" class="btn" id="rv-dl" title="Зберегти PNG">💾 PNG</button>
-     </div>
-     <div class="mu" style="font-size:12px;line-height:1.45">Малюнок з’явиться у галереї нижче та синхронізується для всіх учасників з акаунтом.</div>
-    </div>
-   </div>
-  </section>
-  <section>
-   <div class="rv-gal-hd">
-    <h3>Галерея робіт і скетчів</h3>
-    <span class="mu" id="rv-cd-hint">До події: ${E(formatCountdownText())}</span>
-   </div>
-   <div class="rv-gal" id="rv-gal"></div>
-  </section>
-  <div class="rv-exit-bar" style="margin-top:18px">
-   <span class="mu">Потрібно швидко перевірити список предметів або пунктів?</span>
-   <button type="button" class="btn" id="rv-go-tasks-2">Перейти до завдань</button>
-  </div>`;
-
- const cvEl=$('rv-cv'),ctx=cvEl.getContext('2d');
- ctx.fillStyle='#ffffff';
- ctx.fillRect(0,0,cvEl.width,cvEl.height);
- ctx.lineCap='round';ctx.lineJoin='round';
-
- let color=DRAW_COLORS[0],eraser=false,drawing=false,lx=0,ly=0;
- const pos=e=>{
-  const r=cvEl.getBoundingClientRect();
-  return{x:(e.clientX-r.left)*cvEl.width/r.width,y:(e.clientY-r.top)*cvEl.height/r.height};
- };
- cvEl.addEventListener('pointerdown',e=>{
-  e.preventDefault();
-  drawing=true;
-  const p=pos(e);lx=p.x;ly=p.y;
-  ctx.strokeStyle=eraser?'#ffffff':color;
-  ctx.lineWidth=Number($('rv-sz').value)||5;
-  ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.01,p.y);ctx.stroke();
- });
- addEventListener('pointermove',e=>{
-  if(!drawing)return;
-  const p=pos(e);
-  ctx.strokeStyle=eraser?'#ffffff':color;
-  ctx.lineWidth=Number($('rv-sz').value)||5;
-  ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p.x,p.y);ctx.stroke();
-  lx=p.x;ly=p.y;
- });
- addEventListener('pointerup',()=>{drawing=false});
- addEventListener('pointercancel',()=>{drawing=false});
-
- $('rv-swatches').onclick=e=>{
-  const b=e.target.closest('.rv-sw');if(!b)return;
-  eraser=false;color=b.dataset.c;
-  $('rv-swatches').querySelectorAll('.rv-sw').forEach(x=>x.classList.toggle('on',x===b));
-  $('rv-pen').classList.add('p');$('rv-er').classList.remove('p');
- };
- $('rv-pen').onclick=()=>{eraser=false;$('rv-pen').classList.add('p');$('rv-er').classList.remove('p')};
- $('rv-er').onclick=()=>{eraser=true;$('rv-er').classList.add('p');$('rv-pen').classList.remove('p')};
- $('rv-clr').onclick=()=>{
-  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cvEl.width,cvEl.height);
- };
- $('rv-dl').onclick=()=>{
-  const a=document.createElement('a');
-  a.download='pereglyad-artboard.png';
-  a.href=cvEl.toDataURL('image/png');
-  a.click();
- };
- $('rv-send').onclick=async()=>{
-  const cap=($('rv-cap')&&$('rv-cap').value)||'';
-  const dataUrl=cvEl.toDataURL('image/jpeg',.82);
-  await publishArtwork(dataUrl,cap);
-  if($('rv-cap'))$('rv-cap').value='';
-  renderReviewGalleryList();
-  try{burst(65)}catch(e){}
-  sfx.done();
-  toast('Картинку надіслано в галерею перегляду 🎨');
-  catSay('О-о, новий шедевр у галереї! Я б теж намалювала, але лапками зручніше перекидати мишку 🐾','happy',true);
- };
-
- const goTasks=()=>{
-  if(bananaPreview){
-   bananaPreview=false;
-   const qEl=$('q');
-   if(qEl&&qEl.value.trim().toLowerCase()==='бананчик'){qEl.value='';q=''}
-  }else{
-   manualShowTasksInReview=true;
-  }
-  render();
- };
- $('rv-go-tasks').onclick=goTasks;
- $('rv-go-tasks-2').onclick=goTasks;
- renderReviewGalleryList();
-}
-
-function syncReviewModeVisibility(){
- const active=isReviewActive();
- const sumEl=$('sum'),grpEl=$('grp'),toolsEl=$('q')&&$('q').closest('.tools'),gridEl=$('grid'),rvEl=$('rv-stage');
- if(sumEl)sumEl.hidden=active;
- if(grpEl)grpEl.hidden=active;
- if(toolsEl)toolsEl.hidden=active;
- if(gridEl)gridEl.hidden=active;
- if(rvEl){
-  rvEl.hidden=!active;
-  if(active){
-   if(!rvEl.dataset.mounted){mountReviewBoard();rvEl.dataset.mounted='1'}
-   else{
-    renderReviewGalleryList();
-    const h=$('rv-cd-hint');
-    if(h)h.textContent='До події: '+formatCountdownText();
-   }
-  }else{
-   delete rvEl.dataset.mounted;
-   rvEl.innerHTML='';
-  }
- }
-}
-
-function render(){
- S=[...S.filter(s=>s.tasks.length),...S.filter(s=>!s.tasks.length)];
- sum();
- syncReviewModeVisibility();
- if(isReviewActive())return;
- const f=q.toLowerCase();
- $('grid').innerHTML=S.map(s=>{const ts=s.tasks.filter(t=>(fl=='all'||t.s==fl)&&(!f||t.t.toLowerCase().includes(f)||s.name.toLowerCase().includes(f)));return(f||fl!='all')&&!ts.length?'':card(s,ts)}).join('')+addCard();
-}
+function render(){S=[...S.filter(s=>s.tasks.length),...S.filter(s=>!s.tasks.length)];sum();const f=q.toLowerCase();$('grid').innerHTML=S.map(s=>{const ts=s.tasks.filter(t=>(fl=='all'||t.s==fl)&&(!f||t.t.toLowerCase().includes(f)||s.name.toLowerCase().includes(f)));return(f||fl!='all')&&!ts.length?'':card(s,ts)}).join('')+addCard()}
 const upd=(sc,s)=>{const o=st(s.tasks);sc.querySelector('.meta').innerHTML=mt(o,s);sc.querySelector('.pb i').style.width=pc(o)+'%';sc.style.setProperty('--c',s.color);sc.classList.toggle('x-done',!!(s.tasks.length&&s.tasks.every(t=>t.s==2)))};
 const G=$('grid');
 G.addEventListener('click',e=>{
@@ -1230,19 +929,8 @@ G.addEventListener('pointerdown',e=>{
  D={k:h.dataset.drag,el,g,dx:e.clientX-r.left,dy:e.clientY-r.top};
  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',cx);tick()});
 $('q').oninput=e=>{
- q=e.target.value;
+ q=e.target.value;render();
  const ql=q.trim().toLowerCase();
- if(ql==='бананчик'){
-  bananaPreview=true;
-  manualShowTasksInReview=false;
-  render();
-  catSay('Бананчик спрацював! Відкриваю режим перегляду й артборд 🍌🎨','happy',true);
-  return;
- }
- if(bananaPreview){
-  bananaPreview=false;
- }
- render();
  if(ql==='рибка'||ql==='fish'){catSay('Тсс... рибка ><(((º> знайдена в пошуку. Нікому не кажи 🐟','happy',true);return}
  if(ql==='смольський'){catSay('Смольський зачувся... чи то лише мені здалося? 😼','happy',false);return}
  if(ql==='романко'){catSay('Романко вже тримає олівець напоготові ✏️','happy',false);return}
@@ -1333,7 +1021,7 @@ $('ap').onkeydown=e=>{if(e.key=='Enter')doAuth(false)};
 $('inb').onclick=()=>showAu(true);
 $('skip').onclick=()=>{showAu(false);$('inb').hidden=false;$('prof-btn').hidden=true;sy('Лише цей браузер');grp();render()};
 $('out').onclick=async()=>{clearTimeout(tm);sharedOff();await sb.auth.signOut();try{localStorage.removeItem(KEY)}catch(e){}me=null;acc='';stamp=null;dirty=false;S=seed();$('out').hidden=true;$('inb').hidden=true;$('prof-btn').hidden=true;sy('');render();showAu(true)};
-const TIRED_LABEL='Я замахався/лась',TIRED_UNDO='Скасувати «Я замахався/лась»',RD='2026-12-04',WHO=['людина замахалась','людини замахались','людей замахались'];
+const TIRED_LABEL='Я замахався/лась',TIRED_UNDO='Скасувати «Я замахався/лась»',RD='2026-12-04',REVIEW_TIME='10:00',WHO=['людина замахалась','людини замахались','людей замахались'];
 const GUEST_LOCK_MSG='Прогрес інших приховано, і вас не враховано, тому що ви не зареєстровані.';
 var ready=false;
 let share=true,people=[],tiredRows=[],cfgS={},ch=null,gt=null,pt=null,lastS='',profReady=false,profSynced=false,grpOpen=true;
@@ -1385,13 +1073,23 @@ function renderBadge(icon,bg,cls='av-sm'){
  const styleBg=bg||'linear-gradient(135deg,#4f5bd5,#289b8e)';
  return`<span class="av-badge ${cls}" style="background:${E(styleBg)}" aria-hidden="true">${E(ic)}</span>`;
 }
-function cd(){
- const t=cfgS.review_title||'Перегляд (вивішування робіт)';
- const c=getCountdownParts();
- const label=formatCountdownText();
- const dateStr=c.target.toLocaleDateString('uk-UA',{day:'numeric',month:'long'});
- return`<div class="tile shared"><div class="tile-top"><small>Відлік до події</small><span class="badge">Дедлайн</span></div><div class="cd-big"><b>${E(label)}</b></div><div class="cd-ev"><span>${E(t)}</span><strong>${E(dateStr)}</strong></div></div>`
+function reviewAt(){
+ const d=cfgS.review_date||RD,tm=/^\d{1,2}:\d{2}$/.test(cfgS.review_time||'')?cfgS.review_time:REVIEW_TIME;
+ return new Date(d+'T'+String(tm).padStart(5,'0')+':00');
 }
+function cdLabel(){
+ const ms=reviewAt()-Date.now();if(isNaN(ms))return'';
+ if(ms<=0)return'Відбувся';
+ const t=Math.floor(ms/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sc=t%60;
+ if(d>0)return d+' '+pl(d,['день','дні','днів'])+' '+h+' год';
+ if(h>0)return h+' год '+m+' хв';
+ return m+' хв '+sc+' с';
+}
+function cd(){
+ const t=cfgS.review_title||'Перегляд (вивішування робіт)',a=reviewAt();
+ if(isNaN(a))return'';
+ const dateStr=a.toLocaleDateString('uk-UA',{day:'numeric',month:'long'})+', '+a.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+ return`<div class="tile shared"><div class="tile-top"><small>Відлік до події</small><span class="badge">Дедлайн</span></div><div class="cd-big"><b data-cd>${cdLabel()}</b></div><div class="cd-ev"><span>${E(t)}</span><strong>${dateStr}</strong></div></div>`}
 function gtile(){
  if(!me){
   return`<div class="tile shared"><div class="tile-top"><small>Середній по групі</small><span class="badge">Приховано</span></div><div class="stat-row"><b>•••</b><span class="mu">дані групи</span></div><div class="pb grp-pb" style="margin-top:10px"><i style="width:45%;opacity:.35"></i></div><p class="guest-note">${E(GUEST_LOCK_MSG)} <button type="button" class="guest-lnk" data-open-auth="1">Зареєструватися / Увійти</button></p></div>`;
@@ -1502,7 +1200,6 @@ function trow(s){
  return`<div class="tr"><button class="tired${mine?' on':''}" data-act="tired" aria-pressed="${mine?'true':'false'}">${mine?TIRED_UNDO:TIRED_LABEL}</button><span class="mu">${trTxt(s)}</span></div>`}
 function refreshShared(){
  grp();
- syncReviewModeVisibility();
  document.querySelectorAll('.card[data-sid]').forEach(sc=>{
   const s=S.find(x=>x.id==sc.dataset.sid);if(!s)return;
   const sp=sc.querySelector('.tr span:last-child');if(sp&&me)sp.textContent=trTxt(s);
@@ -1538,7 +1235,7 @@ function buildPeopleCols(){
 async function loadShared(){
  if(!sb||!me)return;
  const[a,b,c]=await Promise.all([
-  sb.from('settings').select('key,value'),
+  sb.from('settings').select('key,value').not('key','like','art:%'),
   sb.from('profiles_public').select(buildPeopleCols()).eq('share',true),
   sb.from('tired').select('id,user_id,subject,created_at').order('created_at',{ascending:false}).limit(2000)]);
  if(!a.error)cfgS=Object.fromEntries(a.data.map(r=>[r.key,r.value]));
@@ -1635,8 +1332,7 @@ function sharedOff(){
  ch=null;clearInterval(pt);pt=null;clearInterval(hbTimer);hbTimer=null;people=[];tiredRows=[];share=true;lastS='';profReady=false;profSynced=false;
  $('prof-btn').hidden=true;
  if($('st-priv-box'))$('st-priv-box').hidden=true}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();if(me&&ready){pingPresence();pushStats(true);loadShared()}render()}});
-setInterval(()=>{if(!manualShowTasksInReview||!getCountdownParts().isPast){render()}},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();if(me&&ready){pingPresence();pushStats(true);loadShared()}}});
 
 /* ---------- Конфеті ---------- */
 let cv=null;
@@ -1840,16 +1536,17 @@ function catSubjectDone(s){
 }
 function catStatusLine(){
  const o=sharedStatsSnapshot(S),p=o.pct,left=Math.max(0,Math.round((o.n-o.pts)*10)/10),hrs=Math.max(0,st(S.flatMap(s=>s.tasks)).h-o.dh);
- const c=getCountdownParts(),dd=formatCountdownText(),lf=fpts(left)+' '+pl(Math.ceil(left),['завдання','завдання','завдань']);
- if(isReviewActive())return'Режим перегляду увімкнено! Можна помалювати на артборді 🎨';
+ const a=new Date((cfgS.review_date||RD)+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);
+ const k=Math.round((a-n)/864e5),dd=k+' '+pl(k,['день','дні','днів']),lf=fpts(left)+' '+pl(Math.ceil(left),['завдання','завдання','завдань']);
  if(!o.n)return'Список порожній. Підозріло спокійно... додай хоч одне завдання 🐾';
  if(left<=0)return'Усе виконано! Можна з чистою совістю лягти на клавіатуру 🏆';
- if(c.isPast)return'Час вивішування настав! Можна видихнути й помуркотіти 🐾';
- if(c.days==0&&c.hours<=6)return`Лишилось ${dd} до події! Дихай, вивішуй роботи й не гризи нігті 🎨`;
- if(c.days<=3&&p<70)return`До події ${dd}, а готово ${p}%. Без паніки: по одному завданню за раз 😼`;
- if(c.days<=3)return`${dd} до події і ${p}% готово. Фінішна пряма, не гальмуй 🏁`;
+ if(isNaN(k))return`Готово ${p}%, лишилось ${lf}. Рухаємось 🐾`;
+ if(k<0)return'Перегляд позаду. Тепер можна видихнути й помуркотіти 🐾';
+ if(k==0)return'Сьогодні перегляд! Дихай, вивішуй роботи й не гризи нігті від хвилювання 🎨';
+ if(k<=3&&p<70)return`До перегляду ${dd}, а готово ${p}%. Без паніки: по одному завданню за раз 😼`;
+ if(k<=3)return`${dd} до перегляду і ${p}% готово. Фінішна пряма, не гальмуй 🏁`;
  if(hrs>0)return`Лишилось ${lf} і десь ${fh(hrs)} роботи. Це менше, ніж здається 🐾`;
- return`Готово ${p}%, лишилось ${lf}, до події ${dd}. Усе під контролем 🐾`}
+ return`Готово ${p}%, лишилось ${lf}, до перегляду ${dd}. Усе під контролем 🐾`}
 function catMilestone(){
  const p=sharedStatsSnapshot(S).pct,prev=lastPctSeen;lastPctSeen=p;
  if(prev==null)return false;
@@ -2498,9 +2195,6 @@ function onSum(){
   tylerPhoto=cfgS.tyler_photo;
   renderTylerPhotoPreview();
  }
- if(typeof renderReviewGalleryList==='function'&&$('rv-gal')){
-  renderReviewGalleryList();
- }
 }
 window.ySyncShared=onSum;
 const sumEl=$('sum');if(sumEl)new MutationObserver(()=>{clearTimeout(deb);deb=setTimeout(onSum,30)}).observe(sumEl,{childList:true});
@@ -2768,5 +2462,248 @@ const tools=q$('.tools');tools?tools.before(bar):document.body.prepend(bar);
 bar.addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;({burn:openBurn,wheel:openWheel,spark:sendSpark,game:openGame})[b.dataset.y]()});
 })();
 </script>
+<style id="art-css">
+body.art-on .w,body.art-on .y-bar,body.art-on .x-top-btn{display:none!important}
+.art-root{position:fixed;inset:0;z-index:120;overflow:auto;padding:22px 20px 150px;background:radial-gradient(1100px 480px at 50% -8%,color-mix(in srgb,var(--ac) 12%,transparent),transparent),var(--bg)}
+.art-root[hidden]{display:none}
+.art-in{max-width:1280px;margin:0 auto}
+.art-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.art-top h2{margin:0;font-size:28px;letter-spacing:-.025em}
+.art-rib{margin:0 0 16px;padding:10px 14px;border-radius:12px;border:1px dashed var(--wip);background:color-mix(in srgb,var(--wip) 12%,var(--sf));font-size:13px}
+.art-main{display:grid;grid-template-columns:minmax(320px,640px) 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.art-main{grid-template-columns:1fr}}
+.art-studio{gap:10px;position:sticky;top:0}
+@media(max-width:900px){.art-studio{position:static}}
+.art-cv{display:block;width:100%;aspect-ratio:4/3;background:#fff;border-radius:10px;border:1px solid var(--ln);touch-action:none;cursor:crosshair}
+.art-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.art-sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--sf);box-shadow:0 0 0 1px var(--ln);cursor:pointer;padding:0}
+.art-sw.on{box-shadow:0 0 0 2px var(--ac)}
+.art-ci{width:30px;height:28px;border:0;padding:0;background:none;cursor:pointer}
+.art-root .btn.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--sf))}
+.art-sz{display:inline-flex;gap:6px;align-items:center;color:var(--mu);font-size:12.5px}
+.art-title{width:100%;border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px 12px;font:inherit}
+.art-hint{margin:0;font-size:12px}
+.art-wh{display:flex;gap:10px;align-items:baseline;margin:2px 0 10px;font-size:15px}
+.art-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 18px;padding:4px}
+.art-empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:46px 10px;border:1px dashed var(--ln);border-radius:14px}
+.art-fr{margin:0;position:relative;padding-top:20px;cursor:zoom-in;transform:rotate(var(--r,0deg));transform-origin:50% 0;transition:transform .25s ease}
+.art-fr:hover{transform:rotate(0) translateY(-3px)}
+.art-fr::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--mu)}
+.art-fr::after{content:"";position:absolute;top:4px;left:14%;right:14%;height:18px;background:linear-gradient(to bottom right,transparent calc(50% - .6px),var(--mu) 50%,transparent calc(50% + .6px)) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent calc(50% - .6px),var(--mu) 50%,transparent calc(50% + .6px)) right/50% 100% no-repeat;opacity:.55}
+.art-mat{background:#fffdf8;border:1px solid var(--ln);padding:10px;border-radius:3px;box-shadow:0 10px 22px -10px rgba(21,26,45,.38)}
+.art-mat img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.art-cap{display:flex;gap:8px;align-items:center;margin-top:9px;font-size:12.5px;color:var(--mu)}
+.art-by{flex:1;min-width:0;line-height:1.3}
+.art-by b{color:var(--tx)}
+.art-x{border:0;background:none;color:var(--mu);cursor:pointer;font-size:14px;padding:4px}
+.art-x:hover{color:var(--no)}
+.art-lb{position:fixed;inset:0;z-index:215;display:grid;place-items:center;padding:20px;background:rgba(10,14,28,.8);cursor:zoom-out}
+.art-lb figure{margin:0;max-width:min(92vw,900px);text-align:center;color:#fff}
+.art-lb img{max-width:100%;max-height:78vh;border:10px solid #fffdf8;border-radius:3px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.art-lb figcaption{margin-top:10px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.art-fr{transition:none}}
+</style>
+<script>
+/* ===== Стіна робіт: артборд після перегляду (+ прев’ю через пошук «бананчик») ===== */
+(()=>{
+'use strict';
+const COLORS=['#151a2d','#e0485a','#e08e2b','#f2c94c','#1f9d6b','#29a6dc','#4f5bd5','#8a63dc','#e86fb0','#8b5a3c'];
+const OKIMG=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
+const DISM_KEY='study-tracker-art-dismissed',CW=800,CH=600;
+let mode=null,root=null,cv=null,ctx=null,works=[],sig='',poll=null,wasAfter=null,dismissed=0,lb=null;
+let color=COLORS[0],size=6,erase=false,drawn=false,undo=[],busy=false;
+const after=()=>{const t=+reviewAt();return !isNaN(t)&&Date.now()>=t};
+const dismissedFor=()=>{const t=+reviewAt();if(dismissed===t)return true;try{return sessionStorage.getItem(DISM_KEY)===String(t)}catch(e){return false}};
+const say=(t,hop)=>{try{if(typeof catSay==='function')catSay(t,'happy',!!hop,false)}catch(e){}};
+const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
+const ago=ts=>{const s=Math.max(0,(Date.now()-ts)/1000);if(s<60)return'щойно';const m=Math.floor(s/60);if(m<60)return m+' хв тому';const h=Math.floor(m/60);if(h<24)return h+' год тому';const d=Math.floor(h/24);return d+' '+pl(d,['день','дні','днів'])+' тому'};
+
+function fillWhite(){ctx.fillStyle='#fff';ctx.fillRect(0,0,CW,CH)}
+function pushUndo(){try{undo.push(ctx.getImageData(0,0,CW,CH));if(undo.length>15)undo.shift()}catch(e){}}
+function setColor(c){color=c;erase=false;mark();[...root.querySelectorAll('.art-sw')].forEach(b=>b.classList.toggle('on',b.title===c))}
+function mark(){$('art-br').classList.toggle('on',!erase);$('art-er').classList.toggle('on',erase)}
+
+function exportImg(){
+ const t=document.createElement('canvas');t.width=640;t.height=480;
+ const c=t.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,640,480);c.drawImage(cv,0,0,640,480);
+ let type='image/jpeg';
+ if(t.toDataURL('image/webp',.8).startsWith('data:image/webp'))type='image/webp';
+ for(const qv of [.85,.7,.55,.4]){const u=t.toDataURL(type,qv);if(u.length<220000)return u}
+ return null;
+}
+
+function build(){
+ root=document.createElement('div');root.className='art-root';root.hidden=true;
+ root.innerHTML=`<div class="art-in">
+ <div class="art-top"><div><h2>🖼 Стіна робіт</h2><p class="sub" id="art-sub"></p></div><button class="btn p" id="art-back" type="button"></button></div>
+ <div class="art-rib" id="art-rib" hidden></div>
+ <div class="art-main">
+  <section class="tile art-studio">
+   <div class="tile-top"><small>Твоя робота</small></div>
+   <canvas class="art-cv" id="art-cv" width="${CW}" height="${CH}"></canvas>
+   <div class="art-tools" id="art-sw"></div>
+   <div class="art-tools">
+    <button class="btn on" id="art-br" type="button">🖌 Пензель</button>
+    <button class="btn" id="art-er" type="button">🧽 Гумка</button>
+    <label class="art-sz">Товщина <input type="range" id="art-size" min="1" max="48" value="6"></label>
+    <button class="btn" id="art-un" type="button">↩ Назад</button>
+    <button class="btn" id="art-cl" type="button">🗑 Очистити</button>
+   </div>
+   <input class="art-title" id="art-title" maxlength="40" placeholder="Назва роботи (необов’язково)">
+   <div class="art-tools"><button class="btn p" id="art-pub" type="button">🖼 Вивісити на стіну</button><button class="btn" id="art-dl" type="button">💾 Зберегти PNG</button></div>
+   <p class="mu art-hint">Одна людина — одна робота: нова замінює стару. Малювати можна пальцем, мишкою чи стилусом.</p>
+  </section>
+  <section><div class="art-wh"><b>На стіні</b><span class="mu" id="art-cnt"></span></div><div class="art-wall" id="art-wall"></div></section>
+ </div></div>`;
+ document.body.appendChild(root);
+
+ cv=$('art-cv');ctx=cv.getContext('2d',{willReadFrequently:true});fillWhite();
+ const sw=$('art-sw');
+ COLORS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='art-sw'+(i?'':' on');b.style.background=c;b.title=c;b.onclick=()=>setColor(c);sw.appendChild(b)});
+ const ci=document.createElement('input');ci.type='color';ci.value='#151a2d';ci.className='art-ci';ci.title='Свій колір';ci.oninput=()=>setColor(ci.value);sw.appendChild(ci);
+
+ let drawing=false,last=null,lastMid=null;
+ const pt=e=>{const r=cv.getBoundingClientRect();const pen=e.pointerType==='pen';return{x:(e.clientX-r.left)*CW/r.width,y:(e.clientY-r.top)*CH/r.height,p:(pen&&e.pressure>0)?e.pressure:.5,pen}};
+ const wd=p=>p.pen?size*(.35+p.p*1.3):size;
+ const seg=p=>{ctx.strokeStyle=erase?'#fff':color;ctx.lineWidth=wd(p);ctx.lineCap=ctx.lineJoin='round';const m={x:(last.x+p.x)/2,y:(last.y+p.y)/2};ctx.beginPath();ctx.moveTo(lastMid.x,lastMid.y);ctx.quadraticCurveTo(last.x,last.y,m.x,m.y);ctx.stroke();lastMid=m;last=p};
+ cv.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}pushUndo();drawing=true;const p=pt(e);last=lastMid=p;ctx.fillStyle=erase?'#fff':color;ctx.beginPath();ctx.arc(p.x,p.y,wd(p)/2,0,Math.PI*2);ctx.fill();drawn=true});
+ cv.addEventListener('pointermove',e=>{if(!drawing)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];(evs.length?evs:[e]).forEach(ev=>seg(pt(ev)))});
+ const end=()=>{drawing=false};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+ $('art-br').onclick=()=>{erase=false;mark()};
+ $('art-er').onclick=()=>{erase=true;mark()};
+ $('art-size').oninput=e=>{size=+e.target.value};
+ $('art-un').onclick=()=>{const im=undo.pop();if(im){ctx.putImageData(im,0,0);drawn=true}else toast('Більше нічого скасовувати')};
+ $('art-cl').onclick=()=>{if(!drawn)return;pushUndo();fillWhite();drawn=false};
+ $('art-pub').onclick=publish;
+ $('art-dl').onclick=()=>{cv.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='robota.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
+ $('art-back').onclick=()=>closeArt(true);
+ $('art-wall').onclick=e=>{
+  if(e.target.closest('[data-del]')){e.stopPropagation();removeMine();return}
+  const f=e.target.closest('.art-fr');if(f)openLb(works[+f.dataset.i]);
+ };
+}
+
+async function publish(){
+ if(busy)return;
+ if(!sb||!me){toast('Увійди в акаунт, щоб вивісити роботу');try{showAu(true)}catch(e){}return}
+ if(!drawn){toast('Спершу щось намалюй 🎨');return}
+ const img=exportImg();if(!img){toast('Робота завелика, спробуй простіше');return}
+ busy=true;const btn=$('art-pub');btn.disabled=true;
+ try{
+  const pm=getMyProfMeta();
+  const val=JSON.stringify({img,title:$('art-title').value.trim().slice(0,40),nick:stripTeamTag(getMyNick())||'Без імені',icon:pm.icon,bg:pm.bg,ts:Date.now()});
+  const{error}=await sb.from('settings').upsert({key:'art:'+me,value:val},{onConflict:'key'});
+  if(error)throw error;
+  toast('Роботу вивішено 🖼');say('Роботу вивішено! Тепер усі побачать твій шедевр 🎨',true);
+  await loadWall(true);
+ }catch(e){toast('Не вдалося вивісити: '+((e&&e.message)||'помилка'))}
+ finally{busy=false;btn.disabled=false}
+}
+
+async function removeMine(){
+ if(!sb||!me)return;
+ if(!confirm('Зняти твою роботу зі стіни?'))return;
+ const{error}=await sb.from('settings').delete().eq('key','art:'+me);
+ if(error){toast('Не вдалося зняти: '+(error.message||''));return}
+ toast('Роботу знято');loadWall(true);
+}
+
+async function loadWall(force){
+ const box=$('art-wall');if(!box)return;
+ if(!sb||!me){works=[];sig='';box.innerHTML='<div class="art-empty">Увійди в акаунт, щоб бачити роботи інших 🎨</div>';$('art-cnt').textContent='';return}
+ const{data,error}=await sb.from('settings').select('key,value').like('key','art:%');
+ if(error){if(force)box.innerHTML='<div class="art-empty">Не вдалося завантажити стіну: '+E(error.message||'')+'</div>';return}
+ const list=[];
+ (data||[]).forEach(r=>{
+  let v=r.value;if(typeof v==='string'){try{v=JSON.parse(v)}catch(e){return}}
+  if(!v||typeof v!=='object'||typeof v.img!=='string'||!OKIMG.test(v.img))return;
+  list.push({uid:String(r.key).slice(4),img:v.img,title:String(v.title||'').slice(0,40),nick:String(v.nick||'Хтось').slice(0,40),icon:v.icon,bg:AVATAR_BGS.includes(v.bg)?v.bg:AVATAR_BGS[0],ts:Number(v.ts)||0});
+ });
+ list.sort((a,b)=>b.ts-a.ts);
+ const s=list.map(w=>w.uid+':'+w.ts).join('|');
+ if(!force&&s===sig)return;
+ sig=s;works=list;renderWall();
+}
+
+function renderWall(){
+ const box=$('art-wall');
+ $('art-cnt').textContent=works.length?works.length+' '+pl(works.length,['робота','роботи','робіт']):'';
+ if(!works.length){box.innerHTML='<div class="art-empty">Стіна поки порожня. Намалюй щось і стань першою 🎨</div>';return}
+ box.innerHTML=works.map((w,i)=>`<figure class="art-fr" data-i="${i}" style="--r:${(hash(w.uid)%31-15)/10}deg"><div class="art-mat"><img src="${w.img}" alt="${E(w.title||'Робота')}" loading="lazy"></div><figcaption class="art-cap">${renderBadge(w.icon,w.bg)}<span class="art-by"><b>${E(w.nick)}</b>${w.title?' · '+E(w.title):''}<br><small>${ago(w.ts)}</small></span>${w.uid===me?'<button class="art-x" data-del type="button" title="Зняти зі стіни">✕</button>':''}</figcaption></figure>`).join('');
+}
+
+function openLb(w){
+ if(!w)return;closeLb();
+ lb=document.createElement('div');lb.className='art-lb';
+ lb.innerHTML=`<figure><img src="${w.img}" alt=""><figcaption>${E(w.title||'Без назви')} · ${E(w.nick)}</figcaption></figure>`;
+ lb.onclick=closeLb;document.body.appendChild(lb);
+}
+function closeLb(){if(lb){lb.remove();lb=null}}
+
+function openArt(m){
+ if(!root)build();
+ mode=m;
+ if(m==='auto'){dismissed=0;try{sessionStorage.removeItem(DISM_KEY)}catch(e){}}
+ const preview=m==='preview';
+ $('art-back').textContent=preview?'✕ Закрити перегляд':'← Перейти до завдань';
+ $('art-sub').textContent=preview?'Так сайт виглядатиме, коли настане час перегляду.':'Перегляд позаду. Намалюй щось і вивісь на стіну, щоб усі побачили.';
+ const rib=$('art-rib');rib.hidden=!preview;
+ if(preview){const a=reviewAt();rib.innerHTML='👀 Це лише попередній перегляд. Для всіх стіна відкриється сама: '+E(a.toLocaleDateString('uk-UA',{day:'numeric',month:'long'}))+', '+E(a.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}))+' · лишилось <b data-cd>'+E(cdLabel())+'</b>'}
+ root.hidden=false;document.body.classList.add('art-on');root.scrollTop=0;
+ loadWall(true);clearInterval(poll);poll=setInterval(()=>{if(!document.hidden)loadWall()},30000);
+ const ob=$('art-open');if(ob)ob.hidden=true;
+}
+
+function closeArt(user){
+ if(!root)return;
+ if(mode==='auto'&&user){const t=+reviewAt();dismissed=t;try{sessionStorage.setItem(DISM_KEY,String(t))}catch(e){}}
+ mode=null;closeLb();clearInterval(poll);poll=null;
+ root.hidden=true;document.body.classList.remove('art-on');window.scrollTo(0,0);
+ sync();
+}
+
+function sync(){
+ const a=after();
+ if(wasAfter===false&&a)say('Перегляд почався! Час вивішувати роботи 🖼',true);
+ wasAfter=a;
+ const ob=$('art-open');
+ if(mode==='preview'){if(ob)ob.hidden=true;return}
+ const want=a&&!dismissedFor();
+ if(want&&mode!=='auto')openArt('auto');
+ else if(!want&&mode==='auto')closeArt(false);
+ if(ob)ob.hidden=!(a&&mode===null);
+}
+
+/* кнопка повернення на стіну (з’являється після перегляду) */
+const ob=document.createElement('button');ob.className='btn';ob.id='art-open';ob.type='button';ob.hidden=true;ob.textContent='🖼 Стіна робіт';
+ob.onclick=()=>openArt('auto');
+const tb=$('tyler-btn'),ta=document.querySelector('.top-acts');
+if(tb)tb.before(ob);else if(ta)ta.prepend(ob);
+
+/* секретне слово в пошуку для попереднього перегляду */
+const qi=$('q');
+if(qi)qi.addEventListener('input',()=>{
+ if(qi.value.trim().toLowerCase()==='бананчик'){
+  qi.value='';try{q='';render()}catch(e){}
+  openArt('preview');say('Бананчик! 🍌 Вмикаю попередній перегляд стіни робіт',true);
+ }
+});
+
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&lb){closeLb();return}
+ if(mode&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||'')){e.preventDefault();$('art-un').click()}
+});
+
+/* живий відлік (дні/години/хвилини) і перемикання режимів */
+setInterval(()=>{
+ document.querySelectorAll('[data-cd]').forEach(e=>{const t=cdLabel();if(e.textContent!==t)e.textContent=t});
+ sync();
+},1000);
+sync();
+})();
+</script>
+
 </body>
 </html>
